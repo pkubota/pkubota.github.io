@@ -1,9 +1,14 @@
 /* ============ EDITE AQUI ============ */
 const BASE = "https://ftp.cptec.inpe.br/pesquisa/bam/paulo.kubota/externo/";   // pasta onde est\u00e3o MET-348-3/, monan/, etc. ("../" se este arquivo estiver numa subpasta de externo/)
 
+const DIMNT = {
+  sigla: "DIMNT",
+  nome: "Divis\u00e3o de Modelagem Num\u00e9rica do Sistema Terrestre"
+};
+
 const PESSOA = {
   nome: "Paulo Yoshio Kubota",
-  afiliacao: "CPTEC/INPE \u00b7 Cachoeira Paulista / Guaratinguet\u00e1, SP",
+  afiliacao: "CPTEC/INPE \u00b7 DIMNT \u00b7 Cachoeira Paulista / Guaratinguet\u00e1, SP",
   bio: "Pesquisa em meteorologia e modelagem num\u00e9rica do sistema terrestre com foco no modelo MONAN, MOM6 e outras componentes que comp\u00f5em o sistema terrestre, e em aplica\u00e7\u00f5es de intelig\u00eancia artificial em meteorologia.",
   email: "paulo.kubota@inpe.br",
   lattes: "http://lattes.cnpq.br/1078442022852928",   // URL do Lattes

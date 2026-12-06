@@ -45,6 +45,7 @@
   select{padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
   .tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
   input[type=search]{flex:1;min-width:200px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
+  section > h3{font-size:1.05rem;margin:24px 0 10px}
   .crumb{margin:0 0 10px;color:var(--muted);font-size:.9rem}
   a.cardlink{display:block;text-decoration:none;color:inherit}
   a.cardlink:hover{border-color:var(--accent)}

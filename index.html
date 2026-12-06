@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>P&#225;gina pessoal &#8211; CPTEC/INPE</title>
-<link rel="stylesheet" href="estilo.css?v=202612061449">
+<link rel="stylesheet" href="estilo.css?v=202612061456">
 </head>
 <body>
 <header>
@@ -16,7 +16,7 @@
     </div>
     <nav aria-label="Se&#231;&#245;es">
       <a href="#inicio" data-s="inicio">In&#237;cio</a>
-      <a href="#grupo" data-s="grupo">Grupo</a>
+      <a href="#dimnt" data-s="dimnt">DIMNT</a>
       <a href="#cursos" data-s="cursos">Cursos PGMET</a>
     </nav>
   </div>
@@ -33,14 +33,16 @@
     <div class="card" id="contato"></div>
   </section>
 
-  <section id="grupo">
-    <h1>Grupo de pesquisa</h1>
+  <section id="dimnt">
+    <h1>DIMNT</h1>
+    <p class="lead" id="dimnt-nome"></p>
+    <h2>Grupo de pesquisa</h2>
     <p class="lead" id="grupo-desc"></p>
-    <h2>Macro grupos &#8211; componentes do MONAN</h2>
+    <h3>Macro grupos &#8211; componentes do MONAN</h3>
     <div class="grid" id="projetos"></div>
-    <h2>Membros por macro grupo</h2>
+    <h3>Membros por macro grupo</h3>
     <div class="grid" id="membros"></div>
-    <h2>Publica&#231;&#245;es e materiais por macro grupo</h2>
+    <h3>Publica&#231;&#245;es e materiais por macro grupo</h3>
     <p class="lead">Cada macro grupo tem uma p&#225;gina com seus relat&#243;rios, artigos, teses e demais materiais. Lista completa do MONAN em <a href="https://monanadmin.github.io/">monanadmin.github.io</a>.</p>
     <div class="grid" id="pubs"></div>
   </section>
@@ -58,20 +60,21 @@
   <div class="wrap">&#218;ltima atualiza&#231;&#227;o: <span id="atualizado"></span> &#183; Respons&#225;vel: <span id="resp"></span> &middot; Hospedado em <span id="host"></span></div>
 </footer>
 
-<script src="dados.js?v=202612061449"></script>
-<script src="comum.js?v=202612061449"></script>
+<script src="dados.js?v=202612061456"></script>
+<script src="comum.js?v=202612061456"></script>
 <script>
 document.title = PESSOA.nome + " \u2013 CPTEC/INPE";
 $("nome").textContent = PESSOA.nome;
 $("afiliacao").textContent = PESSOA.afiliacao;
 $("bio").textContent = PESSOA.bio;
 $("grupo-desc").textContent = GRUPO.descricao;
+$("dimnt-nome").textContent = DIMNT.nome;
 $("atualizado").textContent = ATUALIZADO;
 $("resp").textContent = PESSOA.nome;
 $("host").textContent = host();
 
 $("atalhos").innerHTML = [
-  {t:"Grupo de pesquisa", d:"Projetos, membros e publica\u00e7\u00f5es.", h:"#grupo"},
+  {t:"DIMNT \u2013 Grupo de pesquisa", d:"Macro grupos, membros e publica\u00e7\u00f5es.", h:"#dimnt"},
   {t:"Cursos PGMET", d:"Disciplinas e material de aula.", h:"#cursos"},
   {t:"MONAN", d:"Reposit\u00f3rio do modelo MONAN no GitHub.", h:"https://github.com/monanadmin/MONAN-Model"}
 ].map(x=>`<div class="card"><h3><a href="${esc(x.h)}">${esc(x.t)}</a></h3><p>${esc(x.d)}</p></div>`).join("");
@@ -103,7 +106,7 @@ $("busca").addEventListener("input", e => renderCursos(e.target.value));
 
 function route(){
   const id = (location.hash||"#inicio").slice(1);
-  const sec = ["inicio","grupo","cursos"].includes(id) ? id : "inicio";
+  const sec = ["inicio","dimnt","cursos"].includes(id==="grupo" ? "dimnt" : id) ? (id==="grupo" ? "dimnt" : id) : "inicio";
   document.querySelectorAll("section").forEach(s => s.classList.toggle("active", s.id===sec));
   document.querySelectorAll("nav a").forEach(l => {
     if(l.dataset.s===sec) l.setAttribute("aria-current","page"); else l.removeAttribute("aria-current");

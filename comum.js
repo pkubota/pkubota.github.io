@@ -34,7 +34,7 @@ const SLUGS = {
 const PAGINA = g => "publicacoes-" + SLUGS[g] + ".html";
 
 const cabecalho = () => `<header><div class="wrap top"><div class="brand"><b>${esc(PESSOA.nome)}</b><span>${esc(PESSOA.afiliacao)}</span></div>
-  <nav aria-label="Se\u00e7\u00f5es"><a href="index.html#inicio">In\u00edcio</a><a href="index.html#grupo" aria-current="page">Grupo</a><a href="index.html#cursos">Cursos PGMET</a></nav></div></header>`;
+  <nav aria-label="Se\u00e7\u00f5es"><a href="index.html#inicio">In\u00edcio</a><a href="index.html#dimnt" aria-current="page">DIMNT</a><a href="index.html#cursos">Cursos PGMET</a></nav></div></header>`;
 const rodape = () => `<footer><div class="wrap">\u00daltima atualiza\u00e7\u00e3o: ${esc(ATUALIZADO)} \u00b7 Respons\u00e1vel: ${esc(PESSOA.nome)} \u00b7 Hospedado em ${esc(host())}</div></footer>`;
 
 function montarPublicacoes(g){
@@ -44,7 +44,7 @@ function montarPublicacoes(g){
   const usados = new Set(todos.map(p => p.tipo));
   const tipos = TIPOS.filter(t => usados.has(t)).concat([...usados].filter(t => !TIPOS.includes(t)));
   $("app").innerHTML = cabecalho() + `<main class="wrap">
-    <p class="crumb"><a href="index.html#grupo">Grupo</a> / ${esc(g)}</p>
+    <p class="crumb"><a href="index.html#dimnt">DIMNT</a> / <a href="index.html#dimnt">Grupo de pesquisa</a> / ${esc(g)}</p>
     <h1 class="mg">${ico(g,56)}<span>${esc(g)}</span></h1>
     <p class="lead">${esc(proj.d || "")}</p>
     ${proj.link ? `<div class="links">${a(proj.link, proj.lt || "Abrir pasta \u2192")}</div>` : ""}

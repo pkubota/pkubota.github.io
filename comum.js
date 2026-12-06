@@ -33,8 +33,12 @@ const SLUGS = {
 };
 const PAGINA = g => "publicacoes-" + SLUGS[g] + ".html";
 
-const cabecalho = () => `<header><div class="wrap top"><div class="brand"><b>${esc(PESSOA.nome)}</b><span>${esc(PESSOA.afiliacao)}</span></div>
-  <nav aria-label="Se\u00e7\u00f5es"><a href="index.html#inicio">In\u00edcio</a><a href="index.html#dimnt" aria-current="page">DIMNT</a><a href="index.html#cursos">Cursos PGMET</a></nav></div></header>`;
+const subnav = atual => {
+  const it = [["inicio","index.html#dimnt","Vis\u00e3o geral"],["grupos","grupos.html","Grupos de pesquisa"],["tcg","tcg.html","TCG"]];
+  return `<div class="subbar"><div class="wrap subnav" role="navigation" aria-label="DIMNT">${it.map(([k,hr,t]) => `<a href="${hr}"${k===atual ? ' aria-current="page"' : ''}>${t}</a>`).join("")}</div></div>`;
+};
+const cabecalho = sub => `<header><div class="wrap top"><div class="brand"><b>${esc(PESSOA.nome)}</b><span>${esc(PESSOA.afiliacao)}</span></div>
+  <nav aria-label="Se\u00e7\u00f5es"><a href="index.html#inicio">In\u00edcio</a><a href="index.html#dimnt" aria-current="page">DIMNT</a><a href="index.html#cursos">Cursos PGMET</a></nav></div></header>` + (sub ? subnav(sub) : "");
 const rodape = () => `<footer><div class="wrap">\u00daltima atualiza\u00e7\u00e3o: ${esc(ATUALIZADO)} \u00b7 Respons\u00e1vel: ${esc(PESSOA.nome)} \u00b7 Hospedado em ${esc(host())}</div></footer>`;
 
 function montarPublicacoes(g){
@@ -43,8 +47,8 @@ function montarPublicacoes(g){
   document.title = "Publica\u00e7\u00f5es \u2013 " + g + " \u2013 " + PESSOA.nome;
   const usados = new Set(todos.map(p => p.tipo));
   const tipos = TIPOS.filter(t => usados.has(t)).concat([...usados].filter(t => !TIPOS.includes(t)));
-  $("app").innerHTML = cabecalho() + `<main class="wrap">
-    <p class="crumb"><a href="index.html#dimnt">DIMNT</a> / <a href="index.html#dimnt">Grupo de pesquisa</a> / ${esc(g)}</p>
+  $("app").innerHTML = cabecalho("grupos") + `<main class="wrap">
+    <p class="crumb"><a href="index.html#dimnt">DIMNT</a> / <a href="grupos.html">Grupos de pesquisa</a> / ${esc(g)}</p>
     <h1 class="mg">${ico(g,56)}<span>${esc(g)}</span></h1>
     <p class="lead">${esc(proj.d || "")}</p>
     ${proj.link ? `<div class="links">${a(proj.link, proj.lt || "Abrir pasta \u2192")}</div>` : ""}
@@ -61,4 +65,27 @@ function montarPublicacoes(g){
   };
   desenhar();
   if ($("filtro-tipo")) $("filtro-tipo").addEventListener("change", e => desenhar(e.target.value));
+}
+
+/* Pagina grupos.html */
+function montarGrupos(){
+  document.title = "Grupos de pesquisa \u2013 DIMNT \u2013 " + PESSOA.nome;
+  const projetos = GRUPO.projetos.map(p =>
+    `<div class="card" style="border-top:4px solid ${cor(p.t)}"><h3 class="mg">${ico(p.t)}<span>${esc(p.t)}</span></h3>${tags(p.tags)}<p>${esc(p.d)}</p><div class="links">${p.link ? a(p.link, p.lt || "Abrir pasta \u2192") : ""}${a(PAGINA(p.t), "Publica\u00e7\u00f5es e materiais \u2192")}</div></div>`).join("");
+  const membros = Object.keys(GRUPO.membros).map(g =>
+    `<div class="card" style="border-top:4px solid ${cor(g)}"><h3 class="mg">${ico(g)}<span>${esc(g)}</span></h3><p>${GRUPO.membros[g].length} membro(s)</p><ul class="mem">${GRUPO.membros[g].map(m => `<li>${a("mailto:"+m+"@inpe.br", m+"@inpe.br")}</li>`).join("")}</ul></div>`).join("");
+  const pubs = Object.keys(GRUPO.pubs).map(g => {
+    const n = GRUPO.pubs[g].length;
+    return `<a class="card cardlink" href="${PAGINA(g)}" style="border-top:4px solid ${cor(g)}"><h3 class="mg">${ico(g,34)}<span>${esc(g)}</span></h3><p>${n ? n + " item(ns) cadastrado(s)" : "Nenhum item cadastrado"}</p><span class="go">Ver publica\u00e7\u00f5es e materiais \u2192</span></a>`;
+  }).join("");
+  $("app").innerHTML = cabecalho("grupos") + `<main class="wrap">
+    <p class="crumb"><a href="index.html#dimnt">DIMNT</a> / Grupos de pesquisa</p>
+    <h1>Grupos de pesquisa</h1>
+    <p class="lead">${esc(DIMNT.nome)}. ${esc(GRUPO.descricao)}</p>
+    <h2>Macro grupos \u2013 componentes do MONAN</h2><div class="grid">${projetos}</div>
+    <h2>Membros por macro grupo</h2><div class="grid">${membros}</div>
+    <h2>Publica\u00e7\u00f5es e materiais por macro grupo</h2>
+    <p class="lead">Cada macro grupo tem uma p\u00e1gina com seus relat\u00f3rios, artigos, teses e demais materiais. Lista completa do MONAN em <a href="https://monanadmin.github.io/">monanadmin.github.io</a>.</p>
+    <div class="grid">${pubs}</div>
+  </main>` + rodape();
 }

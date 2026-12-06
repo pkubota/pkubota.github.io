@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>P&#225;gina pessoal &#8211; CPTEC/INPE</title>
-<link rel="stylesheet" href="estilo.css?v=202612061459">
+<link rel="stylesheet" href="estilo.css?v=202612061512">
 </head>
 <body>
 <header>
@@ -36,15 +36,7 @@
   <section id="dimnt">
     <h1>DIMNT</h1>
     <p class="lead" id="dimnt-nome"></p>
-    <h2>Grupo de pesquisa</h2>
-    <p class="lead" id="grupo-desc"></p>
-    <h3>Macro grupos &#8211; componentes do MONAN</h3>
-    <div class="grid" id="projetos"></div>
-    <h3>Membros por macro grupo</h3>
-    <div class="grid" id="membros"></div>
-    <h3>Publica&#231;&#245;es e materiais por macro grupo</h3>
-    <p class="lead">Cada macro grupo tem uma p&#225;gina com seus relat&#243;rios, artigos, teses e demais materiais. Lista completa do MONAN em <a href="https://monanadmin.github.io/">monanadmin.github.io</a>.</p>
-    <div class="grid" id="pubs"></div>
+    <div class="grid" id="dimnt-cards"></div>
   </section>
 
   <section id="cursos">
@@ -60,21 +52,20 @@
   <div class="wrap">&#218;ltima atualiza&#231;&#227;o: <span id="atualizado"></span> &#183; Respons&#225;vel: <span id="resp"></span> &middot; Hospedado em <span id="host"></span></div>
 </footer>
 
-<script src="dados.js?v=202612061459"></script>
-<script src="comum.js?v=202612061459"></script>
+<script src="dados.js?v=202612061512"></script>
+<script src="comum.js?v=202612061512"></script>
 <script>
 document.title = PESSOA.nome + " \u2013 CPTEC/INPE";
 $("nome").textContent = PESSOA.nome;
 $("afiliacao").textContent = PESSOA.afiliacao;
 $("bio").textContent = PESSOA.bio;
-$("grupo-desc").textContent = GRUPO.descricao;
 $("dimnt-nome").textContent = DIMNT.nome;
 $("atualizado").textContent = ATUALIZADO;
 $("resp").textContent = PESSOA.nome;
 $("host").textContent = host();
 
 $("atalhos").innerHTML = [
-  {t:"DIMNT", d:"Grupo de pesquisa: macro grupos, membros e publica\u00e7\u00f5es.", h:"#dimnt"},
+  {t:"DIMNT", d:"Grupos de pesquisa e Termo de Compromisso de Gest\u00e3o (TCG).", h:"#dimnt"},
   {t:"Cursos PGMET", d:"Disciplinas e material de aula.", h:"#cursos"},
   {t:"MONAN", d:"Reposit\u00f3rio do modelo MONAN no GitHub.", h:"https://github.com/monanadmin/MONAN-Model"}
 ].map(x=>`<div class="card"><h3><a href="${esc(x.h)}">${esc(x.t)}</a></h3><p>${esc(x.d)}</p></div>`).join("");
@@ -82,16 +73,10 @@ $("atalhos").innerHTML = [
 $("contato").innerHTML = `<p>${a("mailto:"+PESSOA.email, PESSOA.email)}</p>
   <div class="links">${[a(PESSOA.lattes,"Lattes"),a(PESSOA.github,"GitHub"),a(PESSOA.orcid,"ORCID")].filter(Boolean).join(" \u00b7 ")}</div>`;
 
-$("projetos").innerHTML = GRUPO.projetos.map(p=>
-  `<div class="card" style="border-top:4px solid ${cor(p.t)}"><h3 class="mg">${ico(p.t)}<span>${esc(p.t)}</span></h3>${tags(p.tags)}<p>${esc(p.d)}</p><div class="links">${p.link?a(p.link,p.lt||"Abrir pasta \u2192"):""}${a(PAGINA(p.t),"Publica\u00e7\u00f5es e materiais \u2192")}</div></div>`).join("");
-
-$("membros").innerHTML = Object.keys(GRUPO.membros).map(g =>
-  `<div class="card" style="border-top:4px solid ${cor(g)}"><h3 class="mg">${ico(g)}<span>${esc(g)}</span></h3><p>${GRUPO.membros[g].length} membro(s)</p><ul class="mem">${GRUPO.membros[g].map(m=>`<li>${a("mailto:"+m+"@inpe.br", m+"@inpe.br")}</li>`).join("")}</ul></div>`).join("");
-
-$("pubs").innerHTML = Object.keys(GRUPO.pubs).map(g => {
-  const n = GRUPO.pubs[g].length;
-  return `<a class="card cardlink" href="${PAGINA(g)}" style="border-top:4px solid ${cor(g)}"><h3 class="mg">${ico(g,34)}<span>${esc(g)}</span></h3><p>${n ? n + " item(ns) cadastrado(s)" : "Nenhum item cadastrado"}</p><span class="go">Ver publica\u00e7\u00f5es e materiais \u2192</span></a>`;
-}).join("");
+$("dimnt-cards").innerHTML = [
+  {t:"Grupos de pesquisa", d:"Macro grupos que comp\u00f5em o MONAN, membros e publica\u00e7\u00f5es por macro grupo.", h:"grupos.html"},
+  {t:"Termo de Compromisso de Gest\u00e3o (TCG)", d:"Indicadores, vari\u00e1veis, respons\u00e1veis e fluxo de acompanhamento do TCG entre o INPE e o MCTI.", h:"tcg.html"}
+].map(x => `<a class="card cardlink" href="${esc(x.h)}"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">Abrir \u2192</span></a>`).join("");
 
 function renderCursos(q=""){
   q = q.toLowerCase();

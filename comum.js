@@ -1,0 +1,64 @@
+/* Funcoes e logomarcas compartilhadas (nao precisa editar) */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const a = (url, txt) => url ? `<a href="${esc(url)}">${esc(txt)}</a>` : "";
+const tags = arr => (arr||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
+const host = () => location.hostname || "arquivo local";
+
+/* Logomarcas dos macro grupos (SVG inline) */
+const ICONES = {
+  "Atmosfera": {c:"#1d4ed8", s:'<path fill="#fff" stroke="none" d="M15 34h18.5a6.5 6.5 0 0 0 .9-12.9A9 9 0 0 0 17.2 19.6 7.6 7.6 0 0 0 15 34z"/>'},
+  "Sistema Acoplado": {c:"#d97706", s:'<path d="M21 27l-3.5 3.5a5 5 0 0 1-7-7l4-4a5 5 0 0 1 7 0"/><path d="M27 21l3.5-3.5a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-7 0"/><path d="M20 28l8-8"/>'},
+  "Superf\u00edcie e Solos Continentais": {c:"#059669", s:'<path d="M24 36V23"/><path fill="#fff" stroke="none" d="M24 25c0-6.5 4-10 11-10 0 6.5-4 10-11 10z"/><path fill="#fff" stroke="none" d="M24 30c0-5-3-8-10-8 0 5 3 8 10 8z"/>'},
+  "Oceanos e Criosfera": {c:"#0e90b0", s:'<path d="M11 18q3.5-4 7 0t7 0 7 0 4 0"/><path d="M11 25q3.5-4 7 0t7 0 7 0 4 0"/><path d="M11 32q3.5-4 7 0t7 0 7 0 4 0"/>'},
+  "Avalia\u00e7\u00f5es dos Modelos": {c:"#dc2626", s:'<path d="M13 13v22h22"/><path d="M17 29l6-7 5 5 8-11"/>'},
+  "Processamento de Alto Desempenho": {c:"#475569", s:'<rect x="13" y="12" width="22" height="10" rx="2.5"/><rect x="13" y="26" width="22" height="10" rx="2.5"/><circle cx="18" cy="17" r="1" fill="#fff"/><circle cx="18" cy="31" r="1" fill="#fff"/><path d="M24 17h7M24 31h7"/>'},
+  "Assimila\u00e7\u00e3o de Dados": {c:"#7c3aed", s:'<ellipse cx="24" cy="15" rx="10" ry="4"/><path d="M14 15v18c0 2.2 4.5 4 10 4s10-1.8 10-4V15"/><path d="M14 24c0 2.2 4.5 4 10 4s10-1.8 10-4"/>'},
+  "Intelig\u00eancia Artificial": {c:"#db2777", s:'<path d="M24 14v21"/><path d="M24 16c-2-3.5-8-3-9.5 1-3 .5-4.5 4.5-2 7-2 3 0 7 4.5 7 2.5 1 5 0 7-2"/><path d="M24 16c2-3.5 8-3 9.5 1 3 .5 4.5 4.5 2 7 2 3 0 7-4.5 7-2.5 1-5 0-7-2"/>'}
+};
+const cor = g => (ICONES[g] ? ICONES[g].c : "var(--accent)");
+const ico = (g, px=42) => ICONES[g] ? `<svg class="ico" width="${px}" height="${px}" viewBox="0 0 48 48" role="img" aria-label="${esc(g)}"><circle cx="24" cy="24" r="24" fill="${ICONES[g].c}"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICONES[g].s}</g></svg>` : "";
+
+
+/* Sub-paginas: publicacoes-<slug>.html */
+const SLUGS = {
+  "Atmosfera": "atmosfera",
+  "Sistema Acoplado": "sistema-acoplado",
+  "Superf\u00edcie e Solos Continentais": "superficie-solos",
+  "Oceanos e Criosfera": "oceanos-criosfera",
+  "Avalia\u00e7\u00f5es dos Modelos": "avaliacoes-modelos",
+  "Processamento de Alto Desempenho": "alto-desempenho",
+  "Assimila\u00e7\u00e3o de Dados": "assimilacao-dados",
+  "Intelig\u00eancia Artificial": "inteligencia-artificial"
+};
+const PAGINA = g => "publicacoes-" + SLUGS[g] + ".html";
+
+const cabecalho = () => `<header><div class="wrap top"><div class="brand"><b>${esc(PESSOA.nome)}</b><span>${esc(PESSOA.afiliacao)}</span></div>
+  <nav aria-label="Se\u00e7\u00f5es"><a href="index.html#inicio">In\u00edcio</a><a href="index.html#grupo" aria-current="page">Grupo</a><a href="index.html#cursos">Cursos PGMET</a></nav></div></header>`;
+const rodape = () => `<footer><div class="wrap">\u00daltima atualiza\u00e7\u00e3o: ${esc(ATUALIZADO)} \u00b7 Respons\u00e1vel: ${esc(PESSOA.nome)} \u00b7 Hospedado em ${esc(host())}</div></footer>`;
+
+function montarPublicacoes(g){
+  const proj = GRUPO.projetos.find(p => p.t === g) || {};
+  const todos = GRUPO.pubs[g] || [];
+  document.title = "Publica\u00e7\u00f5es \u2013 " + g + " \u2013 " + PESSOA.nome;
+  const usados = new Set(todos.map(p => p.tipo));
+  const tipos = TIPOS.filter(t => usados.has(t)).concat([...usados].filter(t => !TIPOS.includes(t)));
+  $("app").innerHTML = cabecalho() + `<main class="wrap">
+    <p class="crumb"><a href="index.html#grupo">Grupo</a> / ${esc(g)}</p>
+    <h1 class="mg">${ico(g,56)}<span>${esc(g)}</span></h1>
+    <p class="lead">${esc(proj.d || "")}</p>
+    ${proj.link ? `<div class="links">${a(proj.link, proj.lt || "Abrir pasta \u2192")}</div>` : ""}
+    <h2>Publica\u00e7\u00f5es e materiais</h2>
+    ${tipos.length > 1 ? `<div class="tools"><select id="filtro-tipo" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option>${tipos.map(t=>`<option>${esc(t)}</option>`).join("")}</select></div>` : ""}
+    <div class="card" id="lista" style="border-top:4px solid ${cor(g)}"></div>
+    <p class="lead" style="margin-top:14px">Demais publica\u00e7\u00f5es do MONAN em <a href="https://monanadmin.github.io/">monanadmin.github.io</a>.</p>
+    <h2>Outros macro grupos</h2>
+    <div class="outros">${Object.keys(SLUGS).filter(x => x !== g).map(x => `<a href="${PAGINA(x)}">${ico(x,28)}<span>${esc(x)}</span></a>`).join("")}</div>
+  </main>` + rodape();
+  const desenhar = (tipo="") => {
+    const it = todos.filter(p => !tipo || p.tipo === tipo).sort((x,y) => (y.a||0) - (x.a||0));
+    $("lista").innerHTML = it.map(p => `<div class="row"><span class="y">${esc(p.a)}</span><span><span class="tag">${esc(p.tipo)}</span> ${p.link ? a(p.link,p.t) : esc(p.t)}${p.au ? `<br><small class="au">${esc(p.au)}</small>` : ""}</span></div>`).join("") || "<p>Nenhum item cadastrado.</p>";
+  };
+  desenhar();
+  if ($("filtro-tipo")) $("filtro-tipo").addEventListener("change", e => desenhar(e.target.value));
+}

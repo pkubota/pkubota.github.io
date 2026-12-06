@@ -5,58 +5,9 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>P&#225;gina pessoal &#8211; CPTEC/INPE</title>
-<style>
-  :root{
-    --bg:#f6f8fb; --card:#ffffff; --fg:#17212b; --muted:#5b6b7b; --line:#dde4ec;
-    --accent:#0b5cad; --accent-fg:#ffffff; --chip:#e8f0fa;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#0f161d; --card:#17212b; --fg:#e8eef4; --muted:#9bacbd; --line:#2a3947;
-           --accent:#5aa9f0; --accent-fg:#0f161d; --chip:#1f3042; }
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
-  a{color:var(--accent)}
-  header{background:var(--card);border-bottom:1px solid var(--line)}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-  .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
-  .brand b{display:block;font-size:1.2rem}
-  .brand span{color:var(--muted);font-size:.9rem}
-  nav{display:flex;gap:6px;flex-wrap:wrap}
-  nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--fg);border:1px solid var(--line)}
-  nav a[aria-current="page"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
-  main{padding:28px 0 48px}
-  section{display:none}
-  section.active{display:block}
-  h1{font-size:1.7rem;margin:0 0 6px}
-  h2{font-size:1.2rem;margin:28px 0 12px}
-  .lead{color:var(--muted);margin:0 0 18px;max-width:70ch}
-  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-  .card h3{margin:0 0 4px;font-size:1.05rem}
-  .card p{margin:6px 0;color:var(--muted);font-size:.95rem}
-  .tag{display:inline-block;background:var(--chip);color:var(--accent);font-size:.78rem;padding:2px 9px;border-radius:999px;margin:0 4px 4px 0}
-  .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:.92rem}
-  .row{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
-  .row:last-child{border:0}
-  .row .y{min-width:64px;color:var(--muted);font-variant-numeric:tabular-nums}
-  footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padding:18px 0}
-  details{margin:8px 0;font-size:.92rem}
-  summary{cursor:pointer;font-weight:600}
-  details ul{margin:6px 0 0;padding-left:20px;color:var(--muted)}
-  ul.mem{list-style:none;margin:8px 0 0;padding:0;font-size:.92rem}
-  ul.mem li{padding:3px 0;overflow-wrap:anywhere}
-  .au{color:var(--muted)}
-  .mg{display:flex;align-items:center;gap:10px}
-  .ico{flex:none}
-  .stack{display:grid;gap:14px}
-  select{padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
-  .tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
-  input[type=search]{flex:1;min-width:200px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-
 <header>
   <div class="wrap top">
     <div class="brand">
@@ -90,9 +41,8 @@
     <h2>Membros por macro grupo</h2>
     <div class="grid" id="membros"></div>
     <h2>Publica&#231;&#245;es e materiais por macro grupo</h2>
-    <p class="lead">Lista completa e demais publica&#231;&#245;es do MONAN em <a href="https://monanadmin.github.io/">monanadmin.github.io</a>.</p>
-    <div class="tools"><select id="filtro-tipo" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option></select></div>
-    <div class="stack" id="pubs"></div>
+    <p class="lead">Cada macro grupo tem uma p&#225;gina com seus relat&#243;rios, artigos, teses e demais materiais. Lista completa do MONAN em <a href="https://monanadmin.github.io/">monanadmin.github.io</a>.</p>
+    <div class="grid" id="pubs"></div>
   </section>
 
   <section id="cursos">
@@ -105,101 +55,12 @@
 </main>
 
 <footer>
-  <div class="wrap">&#218;ltima atualiza&#231;&#227;o: <span id="atualizado"></span> &#183; Respons&#225;vel: <span id="resp"></span> &middot; Hospedado em ftp.cptec.inpe.br</div>
+  <div class="wrap">&#218;ltima atualiza&#231;&#227;o: <span id="atualizado"></span> &#183; Respons&#225;vel: <span id="resp"></span> &middot; Hospedado em <span id="host"></span></div>
 </footer>
 
+<script src="dados.js"></script>
+<script src="comum.js"></script>
 <script>
-/* ============ EDITE AQUI ============ */
-const BASE = "https://ftp.cptec.inpe.br/pesquisa/bam/paulo.kubota/externo/";   // pasta onde est\u00e3o MET-348-3/, monan/, etc. ("../" se este arquivo estiver numa subpasta de externo/)
-
-const PESSOA = {
-  nome: "Paulo Yoshio Kubota",
-  afiliacao: "CPTEC/INPE \u00b7 Cachoeira Paulista / Guaratinguet\u00e1, SP",
-  bio: "Pesquisa em meteorologia e modelagem num\u00e9rica da atmosfera, com foco no modelo BAM, no desenvolvimento do MONAN e em aplica\u00e7\u00f5es de intelig\u00eancia artificial em meteorologia.",
-  email: "paulo.kubota@inpe.br",
-  lattes: "http://lattes.cnpq.br/1078442022852928",   // URL do Lattes
-  github: "https://github.com/pkubota",   // ex.: https://github.com/pkubota
-  orcid: ""
-};
-
-const GRUPO = {
-  descricao: "Macro grupos que comp\u00f5em o MONAN \u2013 Sistema Integrado de Modelagem do Sistema Terrestre.",
-  projetos: [
-    {t:"Atmosfera", d:"Modelagem atmosf\u00e9rica com alta resolu\u00e7\u00e3o e precis\u00e3o", tags:["Macro Grupo"], link:""},
-    {t:"Sistema Acoplado", d:"Modelagem integrada do Sistema Terrestre", tags:["Macro Grupo"], link:"https://github.com/orgs/GTA-DIMNT-CPTEC/projects/1", lt:"Board de tarefas no GitHub \u2192"},
-    {t:"Superf\u00edcie e Solos Continentais", d:"Processos de superf\u00edcie e din\u00e2mica do solo", tags:["Macro Grupo"], link:""},
-    {t:"Oceanos e Criosfera", d:"Modelagem oce\u00e2nica e processos de gelo", tags:["Macro Grupo"], link:""},
-    {t:"Avalia\u00e7\u00f5es dos Modelos", d:"Valida\u00e7\u00e3o e verifica\u00e7\u00e3o de performance", tags:["Macro Grupo"], link:""},
-    {t:"Processamento de Alto Desempenho", d:"Otimiza\u00e7\u00e3o computacional e qualidade de c\u00f3digo", tags:["Macro Grupo"], link:""},
-    {t:"Assimila\u00e7\u00e3o de Dados", d:"Integra\u00e7\u00e3o de observa\u00e7\u00f5es do Sistema Terrestre", tags:["Macro Grupo"], link:""},
-    {t:"Intelig\u00eancia Artificial", d:"M\u00e9todos e aplica\u00e7\u00f5es de IA em modelagem", tags:["Macro Grupo"], link:""}
-  ],
-  // Membros por macro grupo (apenas o in\u00edcio do e-mail; o dom\u00ednio @inpe.br \u00e9 acrescentado automaticamente)
-  membros: {
-    "Atmosfera": "saulo.freitas karla.longo lianet.hernandez madeleine.gacita guilherme.mendonca paulo.bonatti".split(" "),
-    "Sistema Acoplado": "daniel.massaru carlos.souza paulo.kubota".split(" "),
-    "Superf\u00edcie e Solos Continentais": "antonio.manzi marcos.longo marcelo.santini".split(" "),
-    "Oceanos e Criosfera": "ronald.buss rosio.camayo fernanda.casagrande emanuel.giarolla andre.lanfer".split(" "),
-    "Avalia\u00e7\u00f5es dos Modelos": "ariane.frassoni julio.fernandez andre.lyra marcelo.barbio".split(" "),
-    "Processamento de Alto Desempenho": "eduardo.khamis joao.messias marcelo.paiva sylvio.neto daniel.massaru carlos.souza fabio.moreira denis.eiras".split(" "),
-    "Assimila\u00e7\u00e3o de Dados": "joao.gerd luiz.sapucci carlos.bastarz eder.vendrasco sergio.ferreira helena.azevedo liviany.viana gustavo.goncalves".split(" "),
-    "Intelig\u00eancia Artificial": "haroldo.campos".split(" ")
-  },
-  // Publica\u00e7\u00f5es por macro grupo. Exemplo de item:
-  //   {a:2026, tipo:"Artigo", t:"T\u00edtulo", link:"https://..."}
-  // tipo: um dos valores de TIPOS (abaixo)
-  pubs: {
-    "Atmosfera": [{"a": 2026, "tipo": "Relat\u00f3rio", "t": "Modal energy partition analysis of the pre-operational global MONAN model.", "au": "Jos\u00e9 Paulo Bonatti", "link": "https://mtc-m12e.sid.inpe.br/col/sid.inpe.br/mtc-m12e/2026/11.24.16.24/doc/publicacao.pdf"}, {"a": 2026, "tipo": "Relat\u00f3rio", "t": "Modal energy analysis of the ZCAS event of 7\u201310 Feb 2026, MONAN 1.4.3-rc vs. ERA5 reanalysis.", "au": "Jos\u00e9 Paulo Bonatti", "link": "http://mtc-m12e.sid.inpe.br/col/sid.inpe.br/mtc-m12e/2026/11.24.17.31/doc/publicacao.pdf"}, {"a": 2023, "tipo": "Relat\u00f3rio", "t": "Evaluation of candidate dynamical cores for MONAN-ATM, recommendation to the MONAN Scientific Committee.", "au": "S. R. Freitas", "link": "http://urlib.net/ibi/8JMKD3MGP3W34T/49MKML8"}, {"a": 2023, "tipo": "Relat\u00f3rio", "t": "Technical report on cloud microphysics modeling in Brazil and its use in MONAN.", "au": "Paulo Yoshio Kubota, Enver Manuel Amador Ramirez Gutierrez, Silvio Nilo Figueroa Rivero, Jhonatan Andres Aguirre Manco, Jorge Luis Gomes, Jos\u00e9 Paulo Bonatti, Chou Sin Chan, Saulo Ribeiro Freitas, Dayana Castilho e Lima Souza, Isabella Talamoni", "link": "http://urlib.net/ibi/8JMKD3MGP3W34T/49RSTC5"}],
-    "Sistema Acoplado": [{"a": 2024, "tipo": "Artigo", "t": "Relationship between the SST diurnal cycle over the Tropical Western Pacific Ocean and subseasonal/seasonal oscillations: Associations with wind speed and outgoing longwave radiation", "au": "", "link": "https://doi.org/10.1016/j.dynatmoce.2024.101483"}, {"a": "", "tipo": "Publica\u00e7\u00e3o", "t": "The sea surface temperature diurnal cycle role in subseasonal and seasonal meteorological systems", "au": "Isabella Talamoni Lima, Paulo Yoshio Kubota, Dayana Castilho de Souza", "link": ""}, {"a": "", "tipo": "Tese", "t": "The role of sea surface temperature diurnal cycle in daily, subseasonal, and seasonal atmospheric variability", "au": "", "link": ""}],
-    "Superf\u00edcie e Solos Continentais": [],
-    "Oceanos e Criosfera": [],
-    "Avalia\u00e7\u00f5es dos Modelos": [{"a": 2026, "tipo": "Relat\u00f3rio", "t": "Mahalanobis distance: a holistic view of a dataset.", "au": "Marcelo Barbio Rosa, Ariane Frassoni, J\u00falio Pablo Reyes Fernandez", "link": "http://urlib.net/8JMKD2USNRW34T/4GD9PUP"}, {"a": 2026, "tipo": "Relat\u00f3rio", "t": "Statistical evaluation of MONAN v1.4.3-RC precipitation.", "au": "Andr\u00e9 de Arruda Lyra, Eduardo Rohde Eras, Guilherme Luiz Torres Mendon\u00e7a, Lianet Hernandez, Madeleine Sanchez Gacita Casagrande, Paulo Yoshio Kubota, Saulo Ribeiro de Freitas", "link": "http://urlib.net/8JMKD2USNNW34T/4FJG5HP"}, {"a": 2023, "tipo": "Relat\u00f3rio", "t": "Evaluation of global NWP software functionality for MONAN, Part I: qualitative, quantitative and multivariate analysis.", "au": "Ariane Frassoni, Julio Pablo Fernandez, Marcelo Barbio Rosa, Jos\u00e9 Roberto Rozante, B\u00e1rbara A. G. P. Yamada", "link": "https://github.com/monanadmin/monanadmin.github.io/blob/main/publications/publicacao-aval-mpas-fv3.pdf"}],
-    "Processamento de Alto Desempenho": [{"a": 2026, "tipo": "Relat\u00f3rio", "t": "Computational and operational aspects of MONAN-Model v1.4.3-rc.", "au": "E. G. Khamis, C. R. de Souza, D. M. Katsurayama, J. M. A. da Silva, L. F. Rodrigues, M. P. Ramos, S. V. B. Neto", "link": "http://urlib.net/upn:4CUH36S:8JMKD2USNRW34T/4FPGQE8"}, {"a": 2025, "tipo": "Relat\u00f3rio", "t": "Coding standard for MONAN, DTN-01 v0.1.0 (Documento T\u00e9cnico Normativo).", "au": "E. G. Khamis, C. R. de Souza, D. M. de A. Eiras, J. M. A. da Silva, M. P. Ramos, K. Claudio, L. F. Rodrigues", "link": "http://urlib.net/8JMKD2USNRW34T/4EP3N68"}, {"a": 2023, "tipo": "Relat\u00f3rio", "t": "Computational evaluation of candidate dynamical cores for MONAN.", "au": "L. F. Rodrigues, C. R. de Souza, D. M. de A. Eiras, E. G. Khamis, E. L. M. Garcia, J. M. A. da Silva, K. Claudio, R. P. Souto", "link": "http://urlib.net/ibi/8JMKD3MGP3W34T/49MKMSS"}],
-    "Assimila\u00e7\u00e3o de Dados": [],
-    "Intelig\u00eancia Artificial": []
-  }
-};
-
-/* Logomarcas dos macro grupos (SVG inline) */
-const ICONES = {
-  "Atmosfera": {c:"#1d4ed8", s:'<path fill="#fff" stroke="none" d="M15 34h18.5a6.5 6.5 0 0 0 .9-12.9A9 9 0 0 0 17.2 19.6 7.6 7.6 0 0 0 15 34z"/>'},
-  "Sistema Acoplado": {c:"#d97706", s:'<path d="M21 27l-3.5 3.5a5 5 0 0 1-7-7l4-4a5 5 0 0 1 7 0"/><path d="M27 21l3.5-3.5a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-7 0"/><path d="M20 28l8-8"/>'},
-  "Superf\u00edcie e Solos Continentais": {c:"#059669", s:'<path d="M24 36V23"/><path fill="#fff" stroke="none" d="M24 25c0-6.5 4-10 11-10 0 6.5-4 10-11 10z"/><path fill="#fff" stroke="none" d="M24 30c0-5-3-8-10-8 0 5 3 8 10 8z"/>'},
-  "Oceanos e Criosfera": {c:"#0e90b0", s:'<path d="M11 18q3.5-4 7 0t7 0 7 0 4 0"/><path d="M11 25q3.5-4 7 0t7 0 7 0 4 0"/><path d="M11 32q3.5-4 7 0t7 0 7 0 4 0"/>'},
-  "Avalia\u00e7\u00f5es dos Modelos": {c:"#dc2626", s:'<path d="M13 13v22h22"/><path d="M17 29l6-7 5 5 8-11"/>'},
-  "Processamento de Alto Desempenho": {c:"#475569", s:'<rect x="13" y="12" width="22" height="10" rx="2.5"/><rect x="13" y="26" width="22" height="10" rx="2.5"/><circle cx="18" cy="17" r="1" fill="#fff"/><circle cx="18" cy="31" r="1" fill="#fff"/><path d="M24 17h7M24 31h7"/>'},
-  "Assimila\u00e7\u00e3o de Dados": {c:"#7c3aed", s:'<ellipse cx="24" cy="15" rx="10" ry="4"/><path d="M14 15v18c0 2.2 4.5 4 10 4s10-1.8 10-4V15"/><path d="M14 24c0 2.2 4.5 4 10 4s10-1.8 10-4"/>'},
-  "Intelig\u00eancia Artificial": {c:"#db2777", s:'<path d="M24 14v21"/><path d="M24 16c-2-3.5-8-3-9.5 1-3 .5-4.5 4.5-2 7-2 3 0 7 4.5 7 2.5 1 5 0 7-2"/><path d="M24 16c2-3.5 8-3 9.5 1 3 .5 4.5 4.5 2 7 2 3 0 7-4.5 7-2.5 1-5 0-7-2"/>'}
-};
-const cor = g => (ICONES[g] ? ICONES[g].c : "var(--accent)");
-const ico = (g, px=42) => ICONES[g] ? `<svg class="ico" width="${px}" height="${px}" viewBox="0 0 48 48" role="img" aria-label="${esc(g)}"><circle cx="24" cy="24" r="24" fill="${ICONES[g].c}"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICONES[g].s}</g></svg>` : "";
-
-const TIPOS = ["Artigo","Trabalho em evento","P\u00f4ster","Slides","Resumo","Relat\u00f3rio","Tese"];
-
-const CURSOS = [
-  {"cod": "MET-576-4", "nome": "Disciplina MET-576-4", "periodo": "2026", "d": "Ementa montada a partir dos nomes das pastas de aula do reposit\u00f3rio.", "tags": ["p\u00f3s-gradua\u00e7\u00e3o", "modelagem num\u00e9rica"], "ementa": [{"t": "Aulas", "itens": ["Pr\u00e9-requisitos \u2013 ferramentas do curso", "Aula 01 \u2013 Vis\u00e3o Geral Modelagem Num\u00e9rica", "Aula 02 \u2013 Ondas Atmosf\u00e9ricas", "Aula 03 \u2013 Parte 1: Interpolation", "Aula 04 \u2013 An\u00e1lise Estabilidade Num\u00e9rica", "Aula 05 \u2013 Time Discretization", "Aula 06 \u2013 Explicit and Implicit Models", "Aula 07 \u2013 Diffusion horizontal and Non Linear System Model", "Aula 08 \u2013 Espectral and Lagrangian Method", "Aula 09 \u2013 Global Sigma ETA vertical Coordenate", "Aula 10 \u2013 Arakawa grid for shallow water model", "Aula 11 \u2013 Atmospheric model", "Aula 12 \u2013 Volume Finito", "Aula 13 \u2013 Elementos Finito", "Aula 14 \u2013 Overview MONAN", "Aula 15 \u2013 Climate model hierarchies", "Aula 16 \u2013 Surface schemes", "Aula 17 \u2013 PBL schemes", "Aula 18 \u2013 GWDD schemes", "Aula 19 \u2013 Deep convection schemes", "Aula 20 \u2013 Clouds schemes", "Aula 21 \u2013 Microphysics schemes", "Aula 22 \u2013 Radiation schemes"]}, {"t": "Atividades e bibliografia", "itens": ["Listas de exerc\u00edcios 01, 02 e 03", "Grupos de Trabalho", "Livro: Basic Numerical Methods in Meteorology and Oceanography (PDF no reposit\u00f3rio)"]}], "link":BASE+"MET-576-4/", "repo":"https://github.com/pkubota/pgmet_2026_MET-576-4"},
-  {"cod": "MET-348-3", "nome": "Previs\u00e3o Num\u00e9rica de Tempo e Clima", "periodo": "2026", "d": "Ementa montada a partir dos nomes das pastas de aula do reposit\u00f3rio.", "tags": ["p\u00f3s-gradua\u00e7\u00e3o", "PNTC"], "ementa": [{"t": "Aulas", "itens": ["Pr\u00e9-requisitos \u2013 ferramentas do curso", "Aula 00 \u2013 Introdu\u00e7\u00e3o", "Aula 01 \u2013 Vis\u00e3o Geral", "Aula 02 \u2013 Chaos and weather prediction", "Aula 03 \u2013 Chaos versus Equa\u00e7\u00f5es Primitivas versus Equa\u00e7\u00f5es Governantes", "Aula 04 \u2013 Oscila\u00e7\u00f5es Atmosf\u00e9ricas: Teoria da perturba\u00e7\u00e3o linear", "Aula 05 \u2013 Evolu\u00e7\u00e3o da Modelagem para Previs\u00e3o Num\u00e9rica de Tempo", "Aula 06 \u2013 Modelo Aproxima\u00e7\u00e3o Quase Geostr\u00f3fica PNT", "Aula 07 \u2013 Modelo barotr\u00f3pico PNT", "Aula 08 \u2013 Modelo barotr\u00f3pico de bloqueio PNT", "Aula 10 \u2013 Condi\u00e7\u00e3o de Contorno dos Modelos PNT", "Aula 10 \u2013 Din\u00e2mica Completa Modelos", "Aula 11 \u2013 Filtragem de Ondas das Equa\u00e7\u00f5es, Proje\u00e7\u00f5es e Coordenada Vertical dos Modelos", "Aula 14 \u2013 Parametriza\u00e7\u00f5es F\u00edsicas PNTC", "Aula 15 \u2013 Modelo Atmosf\u00e9rico Completo PNTC", "Aula 16 \u2013 Modelo Acoplado parte 01 PNTC", "Aula 19 \u2013 M\u00e9todo de Assimila\u00e7\u00e3o de Dados usados nos Modelos de PNTC, parte I", "Aula 20 \u2013 M\u00e9todo de Assimila\u00e7\u00e3o de Dados usados nos Modelos de PNTC, parte II", "Aula 21 \u2013 M\u00e9todo de Assimila\u00e7\u00e3o de Dados usados nos Modelos de PNTC, parte III", "Aula 21 \u2013 M\u00e9todo de Assimila\u00e7\u00e3o de Dados usados nos Modelos de PNTC, parte IV", "Aula 22 \u2013 M\u00e9todo de Inicializa\u00e7\u00e3o de Modelos para PNTC", "Aula 22 \u2013 Previsibilidade Tempo", "Aula 25 \u2013 M\u00e9tricas Estat\u00edsticas 1", "Aula 26 \u2013 M\u00e9tricas Estat\u00edsticas 2"]}, {"t": "Atividades", "itens": ["Aula 25 \u2013 Lista de exerc\u00edcios", "Lista 01", "Final course project"]}], "link":BASE+"MET-348-3/", "repo":"https://github.com/pkubota/pgmet_2026_MET-348-3"},
-  {cod:"MET-XXX-Y", nome:"Modelagem Matem\u00e1tica \u2013 Linguagem de Programa\u00e7\u00e3o Aplicada nos M\u00e9todos Num\u00e9rico", periodo:"2026", d:"Programa\u00e7\u00e3o aplicada \u00e0 implementa\u00e7\u00e3o de m\u00e9todos num\u00e9ricos: ra\u00edzes, sistemas lineares, interpola\u00e7\u00e3o, regress\u00e3o, integra\u00e7\u00e3o num\u00e9rica e expans\u00e3o em s\u00e9ries.", link:BASE+"MET-XXX-Y/", tags:["modelagem","m\u00e9todos num\u00e9ricos"],
-    ementa:[
-      {t:"Ementa \u2013 m\u00e9todos num\u00e9ricos abordados", itens:[
-        "1. Primeiros passos: o que s\u00e3o m\u00e9todos num\u00e9ricos, hardware e software, erros",
-        "2. Ra\u00edzes de equa\u00e7\u00f5es: gr\u00e1fico, bisse\u00e7\u00e3o, falsa posi\u00e7\u00e3o, ponto fixo, Newton-Raphson, secante, sistemas n\u00e3o lineares",
-        "3. Sistemas lineares: Cramer, elimina\u00e7\u00e3o de Gauss (pivotamento, escalonamento, tridiagonal), Gauss-Jordan, invers\u00e3o, LU, Cholesky, Jacobi, Gauss-Seidel, SOR, gradiente conjugado",
-        "4. Interpola\u00e7\u00e3o e extrapola\u00e7\u00e3o: diferen\u00e7as divididas de Newton, Lagrange, splines",
-        "5. Regress\u00e3o por m\u00ednimos quadrados: linear, n\u00e3o linear, polinomial, m\u00faltipla",
-        "6. Integra\u00e7\u00e3o e diferencia\u00e7\u00e3o num\u00e9rica: trap\u00e9zio, Simpson, Newton-Cotes, Romberg, Gauss, integrais m\u00faltiplas",
-        "7. Expans\u00e3o em s\u00e9ries: s\u00e9rie de pot\u00eancias, Taylor, Fourier, polin\u00f4mios de Legendre, Lagrange e Hermite, entre outras"]}
-    ]}
-];
-
-const ATUALIZADO = "06/12/2026";
-/* ================================== */
-
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const a = (url, txt) => url ? `<a href="${esc(url)}">${esc(txt)}</a>` : "";
-const tags = arr => (arr||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
-
 document.title = PESSOA.nome + " \u2013 CPTEC/INPE";
 $("nome").textContent = PESSOA.nome;
 $("afiliacao").textContent = PESSOA.afiliacao;
@@ -207,6 +68,7 @@ $("bio").textContent = PESSOA.bio;
 $("grupo-desc").textContent = GRUPO.descricao;
 $("atualizado").textContent = ATUALIZADO;
 $("resp").textContent = PESSOA.nome;
+$("host").textContent = host();
 
 $("atalhos").innerHTML = [
   {t:"Grupo de pesquisa", d:"Projetos, membros e publica\u00e7\u00f5es.", h:"#grupo"},
@@ -218,21 +80,15 @@ $("contato").innerHTML = `<p>${a("mailto:"+PESSOA.email, PESSOA.email)}</p>
   <div class="links">${[a(PESSOA.lattes,"Lattes"),a(PESSOA.github,"GitHub"),a(PESSOA.orcid,"ORCID")].filter(Boolean).join(" \u00b7 ")}</div>`;
 
 $("projetos").innerHTML = GRUPO.projetos.map(p=>
-  `<div class="card" style="border-top:4px solid ${cor(p.t)}"><h3 class="mg">${ico(p.t)}<span>${esc(p.t)}</span></h3>${tags(p.tags)}<p>${esc(p.d)}</p>${p.link?`<div class="links">${a(p.link,p.lt||"Abrir pasta \u2192")}</div>`:""}</div>`).join("");
+  `<div class="card" style="border-top:4px solid ${cor(p.t)}"><h3 class="mg">${ico(p.t)}<span>${esc(p.t)}</span></h3>${tags(p.tags)}<p>${esc(p.d)}</p><div class="links">${p.link?a(p.link,p.lt||"Abrir pasta \u2192"):""}${a(PAGINA(p.t),"Publica\u00e7\u00f5es e materiais \u2192")}</div></div>`).join("");
 
 $("membros").innerHTML = Object.keys(GRUPO.membros).map(g =>
   `<div class="card" style="border-top:4px solid ${cor(g)}"><h3 class="mg">${ico(g)}<span>${esc(g)}</span></h3><p>${GRUPO.membros[g].length} membro(s)</p><ul class="mem">${GRUPO.membros[g].map(m=>`<li>${a("mailto:"+m+"@inpe.br", m+"@inpe.br")}</li>`).join("")}</ul></div>`).join("");
 
-function renderPubs(tipo=""){
-  $("pubs").innerHTML = Object.keys(GRUPO.pubs).map(g => {
-    const it = GRUPO.pubs[g].filter(p => !tipo || p.tipo===tipo).sort((x,y)=>(y.a||0)-(x.a||0));
-    const rows = it.map(p=>`<div class="row"><span class="y">${esc(p.a)}</span><span><span class="tag">${esc(p.tipo)}</span> ${p.link?a(p.link,p.t):esc(p.t)}${p.au?`<br><small class="au">${esc(p.au)}</small>`:""}</span></div>`).join("");
-    return `<div class="card" style="border-top:4px solid ${cor(g)}"><h3 class="mg">${ico(g,34)}<span>${esc(g)}</span></h3>${rows || "<p>Nenhum item cadastrado.</p>"}</div>`;
-  }).join("");
-}
-TIPOS.forEach(t => { const o = document.createElement("option"); o.value = t; o.textContent = t; $("filtro-tipo").appendChild(o); });
-$("filtro-tipo").addEventListener("change", e => renderPubs(e.target.value));
-renderPubs();
+$("pubs").innerHTML = Object.keys(GRUPO.pubs).map(g => {
+  const n = GRUPO.pubs[g].length;
+  return `<a class="card cardlink" href="${PAGINA(g)}" style="border-top:4px solid ${cor(g)}"><h3 class="mg">${ico(g,34)}<span>${esc(g)}</span></h3><p>${n ? n + " item(ns) cadastrado(s)" : "Nenhum item cadastrado"}</p><span class="go">Ver publica\u00e7\u00f5es e materiais \u2192</span></a>`;
+}).join("");
 
 function renderCursos(q=""){
   q = q.toLowerCase();

@@ -488,6 +488,8 @@ const TCG = {
  }
 };
 
+TCG.membros = [{"nome": "Paulo Yoshio Kubota", "ref": "2026", "grupo": "Sistema Acoplado", "fonte": "curr\u00edculo Lattes (atualizado em 06/12/2026) e cartaz do curso MPAS-SUR 2026", "linhas": [["NGPUB", "Publica\u00e7\u00f5es gerais", "94", "9", "2", "2", "2", "Anos: apenas artigos em peri\u00f3dicos (2026 inclui 1 resumo em anais). Valores aproximados."], ["NPUB", "Artigos em peri\u00f3dicos indexados", "41", "9", "2", "2", "1", "Indexa\u00e7\u00e3o a confirmar com a Biblioteca do INPE."], ["NTD", "Teses e disserta\u00e7\u00f5es orientadas", "8", "1", "1", "1", "2", "Por ano de defesa. Em 2026: 1 mestrado e 1 doutorado defendidos; no TCG s\u00f3 contam os publicados na Biblioteca no ano."], ["PB", "Bancas e comiss\u00f5es externas", "1", "0", "0", "0", "0", "Somente bancas externas; bancas da p\u00f3s-gradua\u00e7\u00e3o do INPE n\u00e3o contam."], ["RP", "Revis\u00f5es de peri\u00f3dicos indexados", "1", "-", "-", "-", "-", "Revisor da Revista Brasileira de Meteorologia desde 2014; sem contagem por ano."], ["NPPCI", "Projetos de coopera\u00e7\u00e3o internacional", "2", "1", "1", "1", "1", "CSSP Brazil (em andamento) e IBAS-ESM (conclu\u00eddo em 2017)."], ["NPS", "Produtos e servi\u00e7os", "0", "0", "0", "0", "0", "Nenhum registrado."], ["NPTD", "Processos e t\u00e9cnicas desenvolvidos", "0", "0", "0", "0", "0", "Nenhum registrado."], ["MD", "Divulga\u00e7\u00e3o cient\u00edfica e tecnol\u00f3gica", "1", "-", "-", "-", "0", "1 texto em jornal ou revista, sem ano identificado."], ["ACTR", "Capacita\u00e7\u00e3o e treinamento realizados", "-", "-", "1", "1", "1", "2024: workshop do MONAN; 2025: curso da OMM; 2026: curso MPAS-SUR (Valpara\u00edso, Chile)."]]}];
+
 function montarTCG(){
   document.title = "Termo de Compromisso de Gest\u00e3o \u2013 DIMNT \u2013 " + PESSOA.nome;
   const p = arr => arr.map(t => `<p>${esc(t)}</p>`).join("");
@@ -511,7 +513,7 @@ function montarTCG(){
     <p class="lead">${esc(DIMNT.nome)}. Resumo do manual do TCG para orientar o preenchimento das vari\u00e1veis e o acompanhamento dos indicadores.</p>
     <div class="toc">
       <a href="#sobre">O que \u00e9 o TCG</a><a href="#coleta">Coleta dos dados</a><a href="#tipos">Tipos de indicadores</a>
-      <a href="#indicadores">Os 15 indicadores</a><a href="#quadro">Vari\u00e1veis e respons\u00e1veis</a><a href="#cgct">Vari\u00e1veis da CGCT</a>
+      <a href="#indicadores">Os 15 indicadores</a><a href="#quadro">Vari\u00e1veis e respons\u00e1veis</a><a href="#cgct">Vari\u00e1veis da CGCT</a><a href="#membros">TCG por membro</a>
       <a href="#cuidados">Cuidados</a><a href="#fluxo">Fluxo do processo</a><a href="#contato">Contato</a>
     </div>
     <h2 id="sobre">O que \u00e9 o TCG</h2>${p(TCG.sobre)}
@@ -533,6 +535,9 @@ function montarTCG(){
     <h3 style="margin:22px 0 10px">Subvari\u00e1veis de NP (reconhecimento acad\u00eamico)</h3>${tabela(["Sigla","Descri\u00e7\u00e3o"], cg.np)}
     <h3 style="margin:22px 0 10px">Subvari\u00e1veis de MD (divulga\u00e7\u00e3o cient\u00edfica e tecnol\u00f3gica)</h3>${tabela(["Sigla","Descri\u00e7\u00e3o"], cg.md)}
     <p class="nota">${esc(cg.nota)}</p>
+    <h2 id="membros">TCG por membro</h2>
+    <p class="lead">Vari\u00e1veis do TCG levantadas para cada membro dos macro grupos. Ano de refer\u00eancia: ${esc(TCG.membros[0].ref)}. Valores aproximados, extra\u00eddos de ${esc(TCG.membros[0].fonte)}; sujeitos \u00e0 confer\u00eancia. O tra\u00e7o indica dado n\u00e3o identificado. Os demais membros ser\u00e3o inclu\u00eddos \u00e0 medida que os dados forem coletados.</p>
+    ${TCG.membros.map(m => `<h3 style="margin:18px 0 10px">${esc(m.nome)}</h3>${tabela(["Vari\u00e1vel","Descri\u00e7\u00e3o","Total","2023","2024","2025","2026","Observa\u00e7\u00e3o"], m.linhas)}`).join("")}
     <h2 id="cuidados">Cuidados para garantir a consist\u00eancia dos dados</h2>${li(TCG.cuidados)}
     <h2 id="fluxo">Fluxo do processo de acompanhamento</h2>
     <p class="lead">Anexo 1 do manual, em ordem. O processo come\u00e7a em novembro e dezembro.</p>

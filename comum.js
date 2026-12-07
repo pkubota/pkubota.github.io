@@ -41,6 +41,19 @@ const cabecalho = sub => `<header><div class="wrap top"><div class="brand"><b>${
   <nav aria-label="Se\u00e7\u00f5es"><a href="index.html#inicio">In\u00edcio</a><a href="index.html#dimnt" aria-current="page">DIMNT</a><a href="index.html#cursos">Cursos PGMET</a></nav></div></header>` + (sub ? subnav(sub) : "");
 const rodape = () => `<footer><div class="wrap">\u00daltima atualiza\u00e7\u00e3o: ${esc(ATUALIZADO)} \u00b7 Respons\u00e1vel: ${esc(PESSOA.nome)} \u00b7 Hospedado em ${esc(host())}</div></footer>`;
 
+function detalhesGrupo(g){
+  const x = (GRUPO.detalhes || {})[g];
+  if(!x) return "";
+  const li = l => "<ul>" + l.map(i => "<li>" + esc(i) + "</li>").join("") + "</ul>";
+  return `<h2>Vis\u00e3o geral</h2><p class="lead">${esc(x.resumo)}</p>
+    <h2>Arquitetura</h2><div class="card" style="border-top:4px solid ${cor(g)}">${li(x.arq)}</div>
+    <h2>Etapas do projeto em 2026</h2><div class="card" style="border-top:4px solid ${cor(g)}"><ol>${x.etapas.map(i => "<li>" + esc(i) + "</li>").join("")}</ol></div>
+    <h2>Equipe</h2><div class="card" style="border-top:4px solid ${cor(g)}"><ul>${x.equipe.map(e => "<li><strong>" + esc(e[0]) + ":</strong> " + esc(e[1]) + "</li>").join("")}</ul></div>
+    <h2>Status atual</h2><div class="card" style="border-top:4px solid ${cor(g)}">${li(x.status)}<p><small class="au">${esc(x.fonte)}</small></p></div>
+    <h2>Pr\u00f3ximos passos</h2><div class="grid">${x.frentes.map((f,i) => `<div class="card" style="border-top:4px solid ${cor(g)}"><h3>${i+1}. ${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join("")}</div>
+    <p class="lead" style="margin-top:14px">${esc(x.extra)}</p>`;
+}
+
 function montarPublicacoes(g){
   const proj = GRUPO.projetos.find(p => p.t === g) || {};
   const todos = GRUPO.pubs[g] || [];
@@ -52,6 +65,7 @@ function montarPublicacoes(g){
     <h1 class="mg">${ico(g,56)}<span>${esc(g)}</span></h1>
     <p class="lead">${esc(proj.d || "")}</p>
     ${proj.link ? `<div class="links">${a(proj.link, proj.lt || "Abrir pasta \u2192")}</div>` : ""}
+    ${detalhesGrupo(g)}
     <h2>Publica\u00e7\u00f5es e materiais</h2>
     ${tipos.length > 1 ? `<div class="tools"><select id="filtro-tipo" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option>${tipos.map(t=>`<option>${esc(t)}</option>`).join("")}</select></div>` : ""}
     <div class="card" id="lista" style="border-top:4px solid ${cor(g)}"></div>

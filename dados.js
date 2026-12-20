@@ -59,16 +59,52 @@ const TIPOS = ["Artigo","Trabalho em evento","P\u00f4ster","Slides","Resumo","Re
 const CURSOS = [
   {"cod": "MET-576-4", "nome": "Modelagem Num\u00e9rica da Atmosfera e Oceanos", "periodo": "2026", "d": "Ementa montada a partir dos nomes das pastas de aula do reposit\u00f3rio.", "tags": ["p\u00f3s-gradua\u00e7\u00e3o", "modelagem num\u00e9rica"], "ementa": [{"t": "Aulas", "itens": ["Pr\u00e9-requisitos \u2013 ferramentas do curso", "Aula 01 \u2013 Vis\u00e3o Geral Modelagem Num\u00e9rica", "Aula 02 \u2013 Ondas Atmosf\u00e9ricas", "Aula 03 \u2013 Parte 1: Interpolation", "Aula 04 \u2013 An\u00e1lise Estabilidade Num\u00e9rica", "Aula 05 \u2013 Time Discretization", "Aula 06 \u2013 Explicit and Implicit Models", "Aula 07 \u2013 Diffusion horizontal and Non Linear System Model", "Aula 08 \u2013 Espectral and Lagrangian Method", "Aula 09 \u2013 Global Sigma ETA vertical Coordenate", "Aula 10 \u2013 Arakawa grid for shallow water model", "Aula 11 \u2013 Atmospheric model", "Aula 12 \u2013 Volume Finito", "Aula 13 \u2013 Elementos Finito", "Aula 14 \u2013 Overview MONAN", "Aula 15 \u2013 Climate model hierarchies", "Aula 16 \u2013 Surface schemes", "Aula 17 \u2013 PBL schemes", "Aula 18 \u2013 GWDD schemes", "Aula 19 \u2013 Deep convection schemes", "Aula 20 \u2013 Clouds schemes", "Aula 21 \u2013 Microphysics schemes", "Aula 22 \u2013 Radiation schemes"]}, {"t": "Atividades e bibliografia", "itens": ["Listas de exerc\u00edcios 01, 02 e 03", "Grupos de Trabalho", "Livro: Basic Numerical Methods in Meteorology and Oceanography (PDF no reposit\u00f3rio)"]}], "link":BASE+"MET-576-4/", "repo":"https://github.com/pkubota/pgmet_2026_MET-576-4"},
   {"cod": "MET-348-3", "nome": "Previs\u00e3o Num\u00e9rica de Tempo e Clima", "periodo": "2026", "d": "Ementa montada a partir dos nomes das pastas de aula do reposit\u00f3rio.", "tags": ["p\u00f3s-gradua\u00e7\u00e3o", "PNTC"], "ementa": [{"t": "Aulas", "itens": ["Pr\u00e9-requisitos \u2013 ferramentas do curso", "Aula 00 \u2013 Introdu\u00e7\u00e3o", "Aula 01 \u2013 Vis\u00e3o Geral", "Aula 02 \u2013 Chaos and weather prediction", "Aula 03 \u2013 Chaos versus Equa\u00e7\u00f5es Primitivas versus Equa\u00e7\u00f5es Governantes", "Aula 04 \u2013 Oscila\u00e7\u00f5es Atmosf\u00e9ricas: Teoria da perturba\u00e7\u00e3o linear", "Aula 05 \u2013 Evolu\u00e7\u00e3o da Modelagem para Previs\u00e3o Num\u00e9rica de Tempo", "Aula 06 \u2013 Modelo Aproxima\u00e7\u00e3o Quase Geostr\u00f3fica PNT", "Aula 07 \u2013 Modelo barotr\u00f3pico PNT", "Aula 08 \u2013 Modelo barotr\u00f3pico de bloqueio PNT", "Aula 10 \u2013 Condi\u00e7\u00e3o de Contorno dos Modelos PNT", "Aula 10 \u2013 Din\u00e2mica Completa Modelos", "Aula 11 \u2013 Filtragem de Ondas das Equa\u00e7\u00f5es, Proje\u00e7\u00f5es e Coordenada Vertical dos Modelos", "Aula 14 \u2013 Parametriza\u00e7\u00f5es F\u00edsicas PNTC", "Aula 15 \u2013 Modelo Atmosf\u00e9rico Completo PNTC", "Aula 16 \u2013 Modelo Acoplado parte 01 PNTC", "Aula 19 \u2013 M\u00e9todo de Assimila\u00e7\u00e3o de Dados usados nos Modelos de PNTC, parte I", "Aula 20 \u2013 M\u00e9todo de Assimila\u00e7\u00e3o de Dados usados nos Modelos de PNTC, parte II", "Aula 21 \u2013 M\u00e9todo de Assimila\u00e7\u00e3o de Dados usados nos Modelos de PNTC, parte III", "Aula 21 \u2013 M\u00e9todo de Assimila\u00e7\u00e3o de Dados usados nos Modelos de PNTC, parte IV", "Aula 22 \u2013 M\u00e9todo de Inicializa\u00e7\u00e3o de Modelos para PNTC", "Aula 22 \u2013 Previsibilidade Tempo", "Aula 25 \u2013 M\u00e9tricas Estat\u00edsticas 1", "Aula 26 \u2013 M\u00e9tricas Estat\u00edsticas 2"]}, {"t": "Atividades", "itens": ["Aula 25 \u2013 Lista de exerc\u00edcios", "Lista 01", "Final course project"]}], "link":BASE+"MET-348-3/", "repo":"https://github.com/pkubota/pgmet_2026_MET-348-3"},
-  {cod:"MET-975-3", nome:"Modelagem Matem\u00e1tica \u2013 Linguagem de Programa\u00e7\u00e3o Aplicada nos M\u00e9todos Num\u00e9rico", periodo:"2026", d:"Programa\u00e7\u00e3o aplicada \u00e0 implementa\u00e7\u00e3o de m\u00e9todos num\u00e9ricos: ra\u00edzes, sistemas lineares, interpola\u00e7\u00e3o, regress\u00e3o, integra\u00e7\u00e3o num\u00e9rica e expans\u00e3o em s\u00e9ries.", link:BASE+"MET-975-3/", tags:["modelagem","m\u00e9todos num\u00e9ricos"],
+  {cod:"MET-975-3", nome:"Modelagem Matem\u00e1tica \u2013 Linguagem de Programa\u00e7\u00e3o Aplicada nos M\u00e9todos Num\u00e9rico", periodo:"2026", d:"Programa\u00e7\u00e3o aplicada \u00e0 implementa\u00e7\u00e3o de m\u00e9todos num\u00e9ricos, com um \u00fanico modelo (o balan\u00e7o de energia da Terra) como fio condutor: ra\u00edzes, sistemas lineares, interpola\u00e7\u00e3o, regress\u00e3o, integra\u00e7\u00e3o e s\u00e9ries. 3 cr\u00e9ditos, 45 h.", link:BASE+"MET-975-3/", tags:["modelagem","m\u00e9todos num\u00e9ricos"],
     ementa:[
-      {t:"Ementa \u2013 m\u00e9todos num\u00e9ricos abordados", itens:[
-        "1. Primeiros passos: o que s\u00e3o m\u00e9todos num\u00e9ricos, hardware e software, erros",
-        "2. Ra\u00edzes de equa\u00e7\u00f5es: gr\u00e1fico, bisse\u00e7\u00e3o, falsa posi\u00e7\u00e3o, ponto fixo, Newton-Raphson, secante, sistemas n\u00e3o lineares",
-        "3. Sistemas lineares: Cramer, elimina\u00e7\u00e3o de Gauss (pivotamento, escalonamento, tridiagonal), Gauss-Jordan, invers\u00e3o, LU, Cholesky, Jacobi, Gauss-Seidel, SOR, gradiente conjugado",
-        "4. Interpola\u00e7\u00e3o e extrapola\u00e7\u00e3o: diferen\u00e7as divididas de Newton, Lagrange, splines",
-        "5. Regress\u00e3o por m\u00ednimos quadrados: linear, n\u00e3o linear, polinomial, m\u00faltipla",
-        "6. Integra\u00e7\u00e3o e diferencia\u00e7\u00e3o num\u00e9rica: trap\u00e9zio, Simpson, Newton-Cotes, Romberg, Gauss, integrais m\u00faltiplas",
-        "7. Expans\u00e3o em s\u00e9ries: s\u00e9rie de pot\u00eancias, Taylor, Fourier, polin\u00f4mios de Legendre, Lagrange e Hermite, entre outras"]}
+      {t:"Carga hor\u00e1ria e descri\u00e7\u00e3o", itens:[
+        "3 cr\u00e9ditos: 45 h (15 semanas, 3 h por semana)",
+        "Programa\u00e7\u00e3o aplicada \u00e0 implementa\u00e7\u00e3o de m\u00e9todos num\u00e9ricos: ra\u00edzes, sistemas lineares, interpola\u00e7\u00e3o, regress\u00e3o, integra\u00e7\u00e3o num\u00e9rica e expans\u00e3o em s\u00e9ries",
+        "Cada m\u00e9todo entra como etapa da constru\u00e7\u00e3o, calibra\u00e7\u00e3o e an\u00e1lise de um modelo matem\u00e1tico de meteorologia e oceanografia, em Python"]},
+      {t:"Posi\u00e7\u00e3o frente \u00e0 MET-576-4", itens:[
+        "Entrega os fundamentos e as ferramentas que a MET-576-4 assume",
+        "N\u00e3o ensina esquemas de EDPs, estabilidade de esquemas, discretiza\u00e7\u00e3o temporal nem parametriza\u00e7\u00f5es"]},
+      {t:"Resultados de aprendizagem", itens:[
+        "1. Formular um modelo a partir de leis de conserva\u00e7\u00e3o, explicitando hip\u00f3teses, escalas e adimensionaliza\u00e7\u00e3o",
+        "2. Implementar em Python (c\u00f3digo versionado, testado e reprodut\u00edvel) os m\u00e9todos de ra\u00edzes, sistemas lineares, interpola\u00e7\u00e3o, regress\u00e3o, integra\u00e7\u00e3o/diferencia\u00e7\u00e3o e s\u00e9ries",
+        "3. Escolher o m\u00e9todo adequado e justificar a escolha (custo, converg\u00eancia, precis\u00e3o)",
+        "4. Calibrar um modelo com dados e quantificar a incerteza",
+        "5. Verificar (converg\u00eancia, conserva\u00e7\u00e3o, solu\u00e7\u00e3o anal\u00edtica) e validar (observa\u00e7\u00f5es) o modelo",
+        "6. Chegar \u00e0 MET-576-4 sabendo de onde v\u00eam as equa\u00e7\u00f5es e dominando as ferramentas"]},
+      {t:"Como o curso ensina a modelar", itens:[
+        "Ciclo de modelagem como lista de verifica\u00e7\u00e3o reutiliz\u00e1vel (o canvas do modelo): pergunta e uso; vari\u00e1veis, par\u00e2metros e fronteira; hip\u00f3teses; leis de conserva\u00e7\u00e3o; an\u00e1lise dimensional e de escala; tipo de modelo; solu\u00e7\u00e3o e m\u00e9todo; calibra\u00e7\u00e3o, verifica\u00e7\u00e3o, valida\u00e7\u00e3o e limites",
+        "Dois trilhos por semana: o m\u00e9todo num\u00e9rico do bloco e uma oficina de modelagem em um sistema de outra \u00e1rea (clima, ambiente, hidrologia, biologia, engenharia, f\u00edsica)",
+        "Projeto do aluno: o sistema que ele escolhe na semana 1 (de prefer\u00eancia de ci\u00eancias da Terra)",
+        "Fio condutor do professor: o modelo de balan\u00e7o de energia da Terra, de 0-D (gelo-albedo, m\u00faltiplos equil\u00edbrios) a 1-D em latitude (Budyko-Sellers e North), com solu\u00e7\u00e3o anal\u00edtica em polin\u00f4mios de Legendre para verificar o c\u00f3digo",
+        "Avalia\u00e7\u00e3o de transfer\u00eancia: um sistema novo, n\u00e3o visto no curso"]},
+      {t:"Cronograma (15 semanas)", itens:[
+        "Semana 1 \u2013 Primeiros passos: O que s\u00e3o m\u00e9todos num\u00e9ricos, hardware e software, ciclo de modelagem, ferramentas",
+        "Semana 2 \u2013 Primeiros passos: Erros (ponto flutuante, propaga\u00e7\u00e3o, condicionamento); hip\u00f3teses, leis de conserva\u00e7\u00e3o, an\u00e1lise de escala",
+        "Semana 3 \u2013 Ra\u00edzes: Gr\u00e1fico, bisse\u00e7\u00e3o, falsa posi\u00e7\u00e3o, ponto fixo",
+        "Semana 4 \u2013 Ra\u00edzes: Newton-Raphson, secante, sistemas n\u00e3o lineares (gelo-albedo: m\u00faltiplos equil\u00edbrios)",
+        "Semana 5 \u2013 Sistemas lineares: Cramer, Gauss (pivotamento, escalonamento, tridiagonal), Gauss-Jordan, invers\u00e3o",
+        "Semana 6 \u2013 Sistemas lineares: LU, Cholesky, Jacobi, Gauss-Seidel, SOR, gradiente conjugado",
+        "Semana 7 \u2013 Interpola\u00e7\u00e3o: Diferen\u00e7as divididas de Newton, Lagrange",
+        "Semana 8 \u2013 Interpola\u00e7\u00e3o: Splines e extrapola\u00e7\u00e3o",
+        "Semana 9 \u2013 Regress\u00e3o: Linear, polinomial, m\u00faltipla",
+        "Semana 10 \u2013 Regress\u00e3o: N\u00e3o linear, calibra\u00e7\u00e3o de modelos, incerteza (bootstrap)",
+        "Semana 11 \u2013 Integra\u00e7\u00e3o e diferencia\u00e7\u00e3o: Trap\u00e9zio, Simpson, Newton-Cotes, Romberg",
+        "Semana 12 \u2013 Integra\u00e7\u00e3o e diferencia\u00e7\u00e3o: Gauss, integrais m\u00faltiplas, diferencia\u00e7\u00e3o num\u00e9rica",
+        "Semana 13 \u2013 S\u00e9ries: Pot\u00eancias, Taylor, Fourier",
+        "Semana 14 \u2013 S\u00e9ries: Legendre, Lagrange, Hermite e a ponte para o m\u00e9todo espectral",
+        "Semana 15 \u2013 Fechamento: Verifica\u00e7\u00e3o e valida\u00e7\u00e3o, comunica\u00e7\u00e3o e apresenta\u00e7\u00e3o final"]},
+      {t:"Avalia\u00e7\u00e3o", itens:[
+        "Listas de exerc\u00edcios com notebooks (30%)",
+        "Projeto progressivo em reposit\u00f3rio Git com testes (40%)",
+        "Avalia\u00e7\u00e3o de transfer\u00eancia: modelar um sistema novo (20%)",
+        "Apresenta\u00e7\u00e3o final do projeto (10%)"]},
+      {t:"Material de apoio", itens:[
+        "Template de reposit\u00f3rio em Python com um m\u00f3dulo por bloco da ementa, o modelo de balan\u00e7o de energia e testes autom\u00e1ticos",
+        "Aulas 1 a 15: slides, notebook executado, exerc\u00edcios e gabarito do professor por semana"]}
     ]}
 ];
 

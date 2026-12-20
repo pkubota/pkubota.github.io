@@ -39,7 +39,14 @@ const subnav = atual => {
 };
 const cabecalho = sub => `<header><div class="wrap top"><div class="brand"><b>${esc(PESSOA.nome)}</b><span>${esc(PESSOA.afiliacao)}</span></div>
   <nav aria-label="Se\u00e7\u00f5es"><a href="index.html#inicio">In\u00edcio</a><a href="index.html#dimnt" aria-current="page">DIMNT</a><a href="index.html#cursos">Cursos PGMET</a></nav></div></header>` + (sub ? subnav(sub) : "");
-const rodape = () => `<footer><div class="wrap">\u00daltima atualiza\u00e7\u00e3o: ${esc(ATUALIZADO)} \u00b7 Respons\u00e1vel: ${esc(PESSOA.nome)} \u00b7 Hospedado em ${esc(host())}</div></footer>`;
+const rodape = () => {
+  const gh = /github\.io$/.test(location.hostname);
+  const outro = gh ? [SITES.cptec, "servidor do CPTEC"] : [SITES.github, "GitHub Pages"];
+  return `<footer><div class="wrap foot">
+    <div><b>${esc(PESSOA.nome)}</b><br>${esc(PESSOA.afiliacao)}</div>
+    <div class="fnote">P\u00e1gina pessoal, sem car\u00e1ter oficial do INPE. Informa\u00e7\u00f5es institucionais: <a href="https://www.gov.br/inpe/">gov.br/inpe</a> e <a href="https://www.cptec.inpe.br/">cptec.inpe.br</a>.<br>\u00daltima atualiza\u00e7\u00e3o: ${esc(ATUALIZADO)} \u00b7 Respons\u00e1vel: ${esc(PESSOA.nome)} \u00b7 Tamb\u00e9m dispon\u00edvel em <a href="${outro[0]}">${outro[1]}</a></div>
+  </div></footer>`;
+};
 
 function detalhesGrupo(g){
   const x = (GRUPO.detalhes || {})[g];
@@ -75,7 +82,7 @@ function montarPublicacoes(g){
   </main>` + rodape();
   const desenhar = (tipo="") => {
     const it = todos.filter(p => !tipo || p.tipo === tipo).sort((x,y) => (y.a||0) - (x.a||0));
-    $("lista").innerHTML = it.map(p => `<div class="row"><span class="y">${esc(p.a)}</span><span><span class="tag">${esc(p.tipo)}</span> ${p.link ? a(p.link,p.t) : esc(p.t)}${p.au ? `<br><small class="au">${esc(p.au)}</small>` : ""}</span></div>`).join("") || "<p>Nenhum item cadastrado.</p>";
+    $("lista").innerHTML = it.map(p => `<div class="row"><span class="y">${esc(p.a)}</span><span><span class="tag">${esc(p.tipo)}</span> ${p.link ? a(p.link,p.t) : esc(p.t)}${(p.au || p.v) ? `<br><small class="au">${[p.au, p.v ? "<i>"+esc(p.v)+"</i>" : ""].filter(Boolean).map((x,i)=>i===0&&p.au?esc(x):x).join(" \u00b7 ")}</small>` : ""}</span></div>`).join("") || "<p>Nenhum item cadastrado.</p>";
   };
   desenhar();
   if ($("filtro-tipo")) $("filtro-tipo").addEventListener("change", e => desenhar(e.target.value));

@@ -5,7 +5,14 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>P&#225;gina pessoal &#8211; CPTEC/INPE</title>
-<link rel="stylesheet" href="estilo.css?v=202612201406">
+<meta name="description" content="Pagina pessoal de Paulo Yoshio Kubota: pesquisa em modelagem numerica do sistema terrestre (MONAN), DIMNT/CPTEC/INPE e cursos do PGMET.">
+<meta name="theme-color" content="#0b5cad">
+<meta property="og:type" content="website">
+<meta property="og:title" content="P&#225;gina pessoal &#8211; CPTEC/INPE">
+<meta property="og:description" content="Pagina pessoal de Paulo Yoshio Kubota: pesquisa em modelagem numerica do sistema terrestre (MONAN), DIMNT/CPTEC/INPE e cursos do PGMET.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5cad'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EPK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css?v=202612201829">
 </head>
 <body>
 <header>
@@ -25,8 +32,13 @@
 <main class="wrap">
 
   <section id="inicio">
-    <h1>Bem-vindo(a)</h1>
-    <p class="lead" id="bio"></p>
+    <div class="hero">
+      <h1 id="hnome"></h1>
+      <p class="cargo" id="hcargo"></p>
+      <p class="lead" id="bio"></p>
+      <div class="cta" id="cta"></div>
+    </div>
+    <div class="stats" id="stats" aria-label="Em n&#250;meros"></div>
     <h2>Acesso r&#225;pido</h2>
     <div class="grid" id="atalhos"></div>
     <h2>Contato</h2>
@@ -52,13 +64,21 @@
   <div class="wrap">&#218;ltima atualiza&#231;&#227;o: <span id="atualizado"></span> &#183; Respons&#225;vel: <span id="resp"></span> &middot; Hospedado em <span id="host"></span></div>
 </footer>
 
-<script src="dados.js?v=202612201406"></script>
-<script src="comum.js?v=202612201406"></script>
+<script src="dados.js?v=202612201829"></script>
+<script src="comum.js?v=202612201829"></script>
 <script>
 document.title = PESSOA.nome + " \u2013 CPTEC/INPE";
 $("nome").textContent = PESSOA.nome;
 $("afiliacao").textContent = PESSOA.afiliacao;
 $("bio").textContent = PESSOA.bio;
+$("hnome").textContent = PESSOA.nome;
+$("hcargo").textContent = "Pesquisador \u00b7 CPTEC/INPE \u00b7 Divis\u00e3o de Modelagem Num\u00e9rica do Sistema Terrestre (DIMNT) \u00b7 Docente do PGMET";
+$("cta").innerHTML = [a("mailto:"+PESSOA.email,"E-mail"), a(PESSOA.lattes,"Curr\u00edculo Lattes"), a(PESSOA.github,"GitHub")].filter(Boolean).map(x=>x.replace("<a ",'<a class="btn" ')).join("") + '<a class="btn sec" href="#dimnt">Grupos de pesquisa</a><a class="btn sec" href="#cursos">Cursos PGMET</a>';
+(function(){
+  const mem = new Set([].concat(...Object.values(GRUPO.membros))).size;
+  const pub = Object.values(GRUPO.pubs).reduce((s,v)=>s+v.length,0);
+  $("stats").innerHTML = [[GRUPO.projetos.length,"macro grupos de pesquisa"],[mem,"pesquisadores nos macro grupos"],[pub,"publica\u00e7\u00f5es catalogadas"],[CURSOS.length,"disciplinas no PGMET"]].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+})();
 $("dimnt-nome").textContent = DIMNT.nome;
 $("atualizado").textContent = ATUALIZADO;
 $("resp").textContent = PESSOA.nome;

@@ -5,7 +5,7 @@ const BASE = "https://ftp.cptec.inpe.br/pesquisa/bam/paulo.kubota/externo/";   /
 const DIMNT = {
   sigla: "DIMNT",
   nome: "Divis\u00e3o de Modelagem Num\u00e9rica do Sistema Terrestre",
-  missao: "A DIMNT realiza a modelagem num\u00e9rica dos processos f\u00edsicos, qu\u00edmicos e biol\u00f3gicos, din\u00e2micos e termodin\u00e2micos do Sistema Terrestre, desenvolvendo e aprimorando os modelos usados na previs\u00e3o de tempo, clima e ambiente.",
+  missao: "A DIMNT realiza a modelagem num\u00e9rica dos processos f\u00edsicos, qu\u00edmicos e biol\u00f3gicos, din\u00e2micos e termodin\u00e2micos do Sistema Terrestre.",
   processos: ["F\u00edsicos","Qu\u00edmicos","Biol\u00f3gicos","Din\u00e2micos","Termodin\u00e2micos"]
 };
 

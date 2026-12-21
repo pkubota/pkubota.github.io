@@ -99,3 +99,11 @@
   nav a:hover{border-color:var(--accent)}
   @media (max-width:560px){.hero{padding:20px 16px}.hero h1{font-size:1.6rem}.row{flex-direction:column;gap:2px}.row .y{min-width:0}}
   @media print{header,.subbar,nav,.tools{display:none}body{background:#fff}.card,.hero{break-inside:avoid}}
+
+  ol.seq{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:q}
+  ol.seq li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 52px;display:flex;flex-direction:column;gap:2px}
+  ol.seq li .n{position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+  ol.seq li small{color:var(--muted)}
+  ol.seq li:not(:last-child)::after{content:"\2192";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;background:var(--bg);width:14px;text-align:center;z-index:1}
+  @media (max-width:700px){ol.seq li::after{display:none}}
+  p.req{margin:4px 0 6px;font-size:.9rem;color:var(--accent)}

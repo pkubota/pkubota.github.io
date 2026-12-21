@@ -12,7 +12,7 @@
 <meta property="og:description" content="Pagina pessoal de Paulo Yoshio Kubota: pesquisa em modelagem numerica do sistema terrestre (MONAN), DIMNT/CPTEC/INPE e cursos do PGMET.">
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5cad'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EPK%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="estilo.css?v=202612201829">
+<link rel="stylesheet" href="estilo.css?v=202612210931">
 </head>
 <body>
 <header>
@@ -54,6 +54,8 @@
   <section id="cursos">
     <h1>Cursos &#8211; PGMET</h1>
     <p class="lead">Programa de P&#243;s-Gradua&#231;&#227;o em Meteorologia (INPE). Material de aula, listas e dados de apoio.</p>
+    <h2>Sequ&#234;ncia das disciplinas</h2>
+    <ol class="seq" id="sequencia" aria-label="Sequ&#234;ncia das disciplinas"></ol>
     <div class="tools"><input type="search" id="busca" placeholder="Filtrar disciplinas&#8230;" aria-label="Filtrar disciplinas"></div>
     <div class="grid" id="disciplinas"></div>
   </section>
@@ -64,8 +66,8 @@
   <div class="wrap">&#218;ltima atualiza&#231;&#227;o: <span id="atualizado"></span> &#183; Respons&#225;vel: <span id="resp"></span> &middot; Hospedado em <span id="host"></span></div>
 </footer>
 
-<script src="dados.js?v=202612201829"></script>
-<script src="comum.js?v=202612201829"></script>
+<script src="dados.js?v=202612210931"></script>
+<script src="comum.js?v=202612210931"></script>
 <script>
 document.title = PESSOA.nome + " \u2013 CPTEC/INPE";
 $("nome").textContent = PESSOA.nome;
@@ -98,12 +100,13 @@ $("dimnt-cards").innerHTML = [
   {t:"Termo de Compromisso de Gest\u00e3o (TCG)", d:"Indicadores, vari\u00e1veis, respons\u00e1veis e fluxo de acompanhamento do TCG entre o INPE e o MCTI.", h:"tcg.html"}
 ].map(x => `<a class="card cardlink" href="${esc(x.h)}"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">Abrir \u2192</span></a>`).join("");
 
+$("sequencia").innerHTML = SEQUENCIA.map((s,i)=>`<li><span class="n">${i+1}</span><b>${esc(s.cod)}</b><span>${esc(s.curto)}</span><small>${s.req ? "Pr\u00e9-requisito: "+esc(s.req) : "Sem pr\u00e9-requisito"}</small></li>`).join("");
 function renderCursos(q=""){
   q = q.toLowerCase();
   const ementa = c => (c.ementa||[]).map(m=>`<details><summary>${esc(m.t)}</summary>${m.itens.length?`<ul>${m.itens.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>Conte\u00fado a detalhar.</p>`}</details>`).join("");
   $("disciplinas").innerHTML = CURSOS
     .filter(c => (c.cod+" "+c.nome+" "+c.d).toLowerCase().includes(q))
-    .map(c=>`<div class="card"><h3>${esc(c.cod)}</h3><p><b>${esc(c.nome)}</b> \u00b7 ${esc(c.periodo)}</p>${tags(c.tags)}<p>${esc(c.d)}</p>${ementa(c)}<div class="links">${a(c.link,"Material \u2192")}${c.repo?a(c.repo,"Reposit\u00f3rio GitHub \u2192"):""}</div></div>`).join("")
+    .map(c=>{const sq=SEQUENCIA.findIndex(s=>s.cod===c.cod), it=SEQUENCIA[sq]; return `<div class="card"><h3>${esc(c.cod)}${sq>=0?` <span class="tag">Etapa ${sq+1} de ${SEQUENCIA.length}</span>`:""}</h3>${it&&it.req?`<p class="req">Depende de: <b>${esc(it.req)}</b> (${esc(SEQUENCIA.find(s=>s.cod===it.req).curto)})</p>`:""}<p><b>${esc(c.nome)}</b> \u00b7 ${esc(c.periodo)}</p>${tags(c.tags)}<p>${esc(c.d)}</p>${ementa(c)}<div class="links">${a(c.link,"Material \u2192")}${c.repo?a(c.repo,"Reposit\u00f3rio GitHub \u2192"):""}</div></div>`}).join("")
     || `<p class="lead">Nenhuma disciplina encontrada.</p>`;
 }
 renderCursos();

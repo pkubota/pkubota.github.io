@@ -107,3 +107,8 @@
   ol.seq li:not(:last-child)::after{content:"\2192";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;background:var(--bg);width:14px;text-align:center;z-index:1}
   @media (max-width:700px){ol.seq li::after{display:none}}
   p.req{margin:4px 0 6px;font-size:.9rem;color:var(--accent)}
+
+  .missao{border-left:6px solid var(--accent)}
+  .missao p{color:var(--fg);font-size:1.02rem;margin:0 0 10px;max-width:75ch}
+  .proc .tag{font-size:.85rem;padding:3px 12px}
+  .missao{margin-bottom:18px}

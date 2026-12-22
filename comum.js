@@ -71,7 +71,7 @@ function montarPublicacoes(g){
     <p class="crumb"><a href="index.html#dimnt">DIMNT</a> / <a href="grupos.html">Grupos de pesquisa</a> / ${esc(g)}</p>
     <h1 class="mg">${ico(g,56)}<span>${esc(g)}</span></h1>
     <p class="lead">${esc(proj.d || "")}</p>
-    ${proj.link ? `<div class="links">${a(proj.link, proj.lt || "Abrir pasta \u2192")}</div>` : ""}
+    ${proj.link || (typeof FIGURAS !== "undefined" && FIGURAS[g]) ? `<div class="links">${proj.link ? a(proj.link, proj.lt || "Abrir pasta \u2192") : ""}${(typeof FIGURAS !== "undefined" && FIGURAS[g]) ? a("figuras-" + SLUGS[g] + ".html", "Figuras \u2192") : ""}</div>` : ""}
     ${detalhesGrupo(g)}
     <h2>Publica\u00e7\u00f5es e materiais</h2>
     ${tipos.length > 1 ? `<div class="tools"><select id="filtro-tipo" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option>${tipos.map(t=>`<option>${esc(t)}</option>`).join("")}</select></div>` : ""}

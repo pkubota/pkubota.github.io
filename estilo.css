@@ -112,3 +112,12 @@
   .missao p{color:var(--fg);font-size:1.02rem;margin:0 0 10px;max-width:75ch}
   .proc .tag{font-size:.85rem;padding:3px 12px}
   .missao{margin-bottom:18px}
+
+  .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:0 0 8px}
+  .galeria figure{margin:0}.galeria img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
+  .galeria figcaption{margin-top:8px;font-size:.92rem}
+  .fig-tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}
+  .fig-tools input[type=text],.fig-tools select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;max-width:100%}
+  button.btn{display:inline-block;padding:8px 14px;border-radius:8px;background:var(--accent);color:var(--accent-fg);font-weight:600;font-size:.92rem;border:1px solid var(--accent);cursor:pointer}
+  button.btn.sec{background:transparent;color:var(--accent)}
+  .fg-canvas{display:block;max-width:100%;border:1px solid var(--line);border-radius:8px;margin:6px 0 14px;background:#fff}

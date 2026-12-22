@@ -2,6 +2,14 @@
 // Contador de acessos (GoatCounter). Preencha com o codigo do site, ex.: "pkubota". Vazio = desligado.
 const CONTADOR = "";
 
+// Figuras por macro grupo: galeria (imagens em figuras/) e conjunto de dados CSV para o grafico
+const FIGURAS = {
+  "Sistema Acoplado": {
+    galeria: [],
+    dados: {url: "https://ftp.cptec.inpe.br/pesquisa/bam/paulo.kubota/externo/lais.caldini/2018/2018-08_precipitacao_mmd.csv", unidade: "mm/dia", auto: true}
+  }
+};
+
 const SITES = {cptec:"https://ftp.cptec.inpe.br/pesquisa/bam/paulo.kubota/externo/", github:"https://pkubota.github.io/"};
 const BASE = "https://ftp.cptec.inpe.br/pesquisa/bam/paulo.kubota/externo/";   // pasta onde est\u00e3o MET-348-3/, monan/, etc. ("../" se este arquivo estiver numa subpasta de externo/)
 

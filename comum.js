@@ -110,3 +110,19 @@ function montarGrupos(){
     <div class="grid">${pubs}</div>
   </main>` + rodape();
 }
+
+/* Contador de acessos (GoatCounter): so liga se CONTADOR estiver preenchido; nao usa cookies */
+(function(){
+  try{
+    if(typeof CONTADOR === "undefined" || !CONTADOR) return;
+    if(location.protocol === "file:") return;
+    if(localStorage.getItem("skipgc") === "t") return;   // para nao contar as proprias visitas: abra  ?skipgc=t  uma vez
+    if(/[?&]skipgc=t/.test(location.search)){ localStorage.setItem("skipgc","t"); return; }
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", "https://" + CONTADOR + ".goatcounter.com/count");
+    s.setAttribute("data-goatcounter-settings", JSON.stringify({path: location.hostname + location.pathname}));
+    document.head.appendChild(s);
+  }catch(e){}
+})();

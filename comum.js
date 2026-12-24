@@ -52,13 +52,17 @@ function detalhesGrupo(g){
   const x = (GRUPO.detalhes || {})[g];
   if(!x) return "";
   const li = l => "<ul>" + l.map(i => "<li>" + esc(i) + "</li>").join("") + "</ul>";
-  return `<h2>Vis\u00e3o geral</h2><p class="lead">${esc(x.resumo)}</p>
-    <h2>Arquitetura</h2><div class="card" style="border-top:4px solid ${cor(g)}">${li(x.arq)}</div>
-    <h2>Etapas do projeto em 2026</h2><div class="card" style="border-top:4px solid ${cor(g)}"><ol>${x.etapas.map(i => "<li>" + esc(i) + "</li>").join("")}</ol></div>
-    <h2>Equipe</h2><div class="card" style="border-top:4px solid ${cor(g)}"><ul>${x.equipe.map(e => "<li><strong>" + esc(e[0]) + ":</strong> " + esc(e[1]) + "</li>").join("")}</ul></div>
-    <h2>Status atual</h2><div class="card" style="border-top:4px solid ${cor(g)}">${li(x.status)}<p><small class="au">${esc(x.fonte)}</small></p></div>
-    <h2>Pr\u00f3ximos passos</h2><div class="grid">${x.frentes.map((f,i) => `<div class="card" style="border-top:4px solid ${cor(g)}"><h3>${i+1}. ${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join("")}</div>
-    <p class="lead" style="margin-top:14px">${esc(x.extra)}</p>`;
+  const cd = h => `<div class="card" style="border-top:4px solid ${cor(g)}">${h}</div>`;
+  let o = "";
+  if(x.resumo) o += `<h2>Vis\u00e3o geral</h2><p class="lead">${esc(x.resumo)}</p>`;
+  if(x.objetivos) o += `<h2>Objetivos</h2>` + cd(li(x.objetivos) + (x.fonteObj ? `<p><small class="au">${esc(x.fonteObj)}</small></p>` : ""));
+  if(x.arq) o += `<h2>Arquitetura</h2>` + cd(li(x.arq));
+  if(x.etapas) o += `<h2>Etapas do projeto em 2026</h2>` + cd("<ol>" + x.etapas.map(i => "<li>" + esc(i) + "</li>").join("") + "</ol>");
+  if(x.equipe) o += `<h2>Equipe</h2>` + cd("<ul>" + x.equipe.map(e => "<li><strong>" + esc(e[0]) + ":</strong> " + esc(e[1]) + "</li>").join("") + "</ul>");
+  if(x.status) o += `<h2>Status atual</h2>` + cd(li(x.status) + (x.fonte ? `<p><small class="au">${esc(x.fonte)}</small></p>` : ""));
+  if(x.frentes) o += `<h2>Pr\u00f3ximos passos</h2><div class="grid">${x.frentes.map((f,i) => `<div class="card" style="border-top:4px solid ${cor(g)}"><h3>${i+1}. ${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join("")}</div>`;
+  if(x.extra) o += `<p class="lead" style="margin-top:14px">${esc(x.extra)}</p>`;
+  return o;
 }
 
 function montarPublicacoes(g){

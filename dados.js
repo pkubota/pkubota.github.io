@@ -71,10 +71,10 @@ const GRUPO = {
 const TIPOS = ["Artigo","Trabalho em evento","P\u00f4ster","Slides","Resumo","Relat\u00f3rio","Tese"];
 
 const CURSOS = [
-  {cod:"MET-975-3", nome:"Modelagem Matem\u00e1tica \u2013 Linguagem de Programa\u00e7\u00e3o Aplicada nos M\u00e9todos Num\u00e9rico", periodo:"2026", d:"Programa\u00e7\u00e3o aplicada \u00e0 implementa\u00e7\u00e3o de m\u00e9todos num\u00e9ricos, com um \u00fanico modelo (o balan\u00e7o de energia da Terra) como fio condutor: ra\u00edzes, sistemas lineares, interpola\u00e7\u00e3o, regress\u00e3o, integra\u00e7\u00e3o e s\u00e9ries. 3 cr\u00e9ditos, 45 h.", link:BASE+"MET-975-3/", tags:["modelagem","m\u00e9todos num\u00e9ricos"],
+  {cod:"MET-975-3", nome:"Modelagem Matem\u00e1tica \u2013 Linguagem de Programa\u00e7\u00e3o Aplicada nos M\u00e9todos Num\u00e9rico", periodo:"2026", d:"Programa\u00e7\u00e3o aplicada \u00e0 implementa\u00e7\u00e3o de m\u00e9todos num\u00e9ricos, com um \u00fanico modelo (o balan\u00e7o de energia da Terra) como fio condutor: ra\u00edzes, sistemas lineares, interpola\u00e7\u00e3o, regress\u00e3o, integra\u00e7\u00e3o e s\u00e9ries. 3 cr\u00e9ditos, 60 h.", link:BASE+"MET-975-3/", tags:["modelagem","m\u00e9todos num\u00e9ricos"],
     ementa:[
       {t:"Carga hor\u00e1ria e descri\u00e7\u00e3o", itens:[
-        "3 cr\u00e9ditos: 45 h (15 semanas, 3 h por semana)",
+        "3 cr\u00e9ditos: 4 horas semanais, 60 h (15 semanas)",
         "Programa\u00e7\u00e3o aplicada \u00e0 implementa\u00e7\u00e3o de m\u00e9todos num\u00e9ricos: ra\u00edzes, sistemas lineares, interpola\u00e7\u00e3o, regress\u00e3o, integra\u00e7\u00e3o num\u00e9rica e expans\u00e3o em s\u00e9ries",
         "Cada m\u00e9todo entra como etapa da constru\u00e7\u00e3o, calibra\u00e7\u00e3o e an\u00e1lise de um modelo matem\u00e1tico de meteorologia e oceanografia, em Python"]},
       {t:"Posi\u00e7\u00e3o frente \u00e0 MET-576-4", itens:[

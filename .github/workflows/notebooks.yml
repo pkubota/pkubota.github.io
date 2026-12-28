@@ -1,0 +1,42 @@
+name: Executar notebooks
+
+# Reexecuta os notebooks de notebooks/fonte e atualiza o HTML publicado.
+# Dispara quando um notebook fonte, um dado ou um script muda, ou manualmente (aba Actions > Run workflow).
+on:
+  push:
+    paths:
+      - "notebooks/fonte/**"
+      - "dados/**"
+      - "scripts/**"
+      - ".github/workflows/notebooks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  executar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: pip install -r scripts/requirements.txt
+      - run: python scripts/executar_notebooks.py
+      - name: Gravar resultados no repositorio
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add notebooks
+          git diff --cached --quiet || git commit -m "Notebooks executados pelo Actions [skip ci]"
+          git push
+      - name: Zip da pagina para o servidor do CPTEC
+        run: zip -qr pagina_cptec.zip *.html *.css *.js notebooks -x "notebooks/fonte/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pagina_cptec
+          path: pagina_cptec.zip

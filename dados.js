@@ -6,6 +6,7 @@ const CONTADOR = "";
 const FIGURAS = {
   "Sistema Acoplado": {
     galeria: [],
+    notebooks: [{t: "Teste: notebook Jupyter na p\u00e1gina", d: "Notebook exportado para HTML (c\u00f3digo, texto e figuras). Vers\u00e3o de teste com dados sint\u00e9ticos, no formato do CSV de precipita\u00e7\u00e3o.", html: "notebooks/teste_sistema_acoplado.html", ipynb: "notebooks/teste_sistema_acoplado.ipynb"}],
     dados: {url: "https://ftp.cptec.inpe.br/pesquisa/bam/paulo.kubota/externo/lais.caldini/2018/2018-08_precipitacao_mmd.csv", unidade: "mm/dia", auto: true}
   }
 };

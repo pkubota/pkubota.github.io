@@ -8,6 +8,9 @@ function montarFiguras(g){
     <p class="lead">Figuras e gr\u00e1ficos do macro grupo. A se\u00e7\u00e3o de gr\u00e1fico abaixo l\u00ea um arquivo CSV de previs\u00e3o e desenha as curvas e o mapa de cores no pr\u00f3prio navegador.</p>
     <h2>Galeria</h2>
     <div class="galeria" id="galeria"></div>
+    ${(cfg.notebooks||[]).length ? `<h2>Notebooks</h2>
+    <p class="lead">Notebooks Jupyter exportados para HTML: mostram o c\u00f3digo, o texto e as figuras, mas n\u00e3o executam no navegador. O arquivo .ipynb pode ser baixado para rodar no seu computador.</p>
+    <div class="galeria">${cfg.notebooks.map(n => `<div class="card" style="border-top:4px solid ${cor(g)}"><h3>${esc(n.t)}</h3><p>${esc(n.d||"")}</p><div class="links"><a class="btn" href="${esc(n.html)}">Abrir notebook \u2192</a>${n.ipynb ? `<a class="btn sec" href="${esc(n.ipynb)}" download>Baixar .ipynb</a>` : ""}</div></div>`).join("")}</div>` : ""}
     ${cfg.dados ? `<h2>Gr\u00e1fico a partir de dados (CSV)</h2>
     <div class="card" style="border-top:4px solid ${cor(g)}">
       <p>Formato esperado: primeira coluna com a data de inicializa\u00e7\u00e3o e as demais com os prazos de previs\u00e3o (+000h, +006h, ...), uma linha por inicializa\u00e7\u00e3o.</p>
